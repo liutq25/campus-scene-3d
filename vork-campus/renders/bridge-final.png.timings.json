@@ -1,0 +1,716 @@
+{
+  "asset_decode_ms": 0.0184,
+  "backend": "Vulkan",
+  "camera_memory_bytes": 3293532160,
+  "camera_memory_override_lowered": false,
+  "camera_record_budget_bytes": 823383040,
+  "compiled_pipeline_count": 18,
+  "deferred_variants": 0,
+  "device": "NVIDIA GeForce RTX 3050 4GB Laptop GPU",
+  "device_ms": 1890.5574000000001,
+  "device_reused": false,
+  "device_stages_ms": [
+    [
+      "instance",
+      1772.8505
+    ],
+    [
+      "adapter",
+      2.6943
+    ],
+    [
+      "device",
+      108.1843
+    ],
+    [
+      "cache",
+      6.8185
+    ]
+  ],
+  "encoder_attach_ms": 0.0063999999999999994,
+  "encoder_finish_ms": 0.0,
+  "encoder_open_ms": 0.0063999999999999994,
+  "encoder_pixel_readback": null,
+  "encoder_prepare_ms": 0.0,
+  "environment_install_ms": 55.1508,
+  "first_frame_ms": 28147.8804,
+  "frame_redo_ms": 0.0,
+  "frame_redos": 0,
+  "frame_start": null,
+  "frames": 1,
+  "frames_in_flight": 1,
+  "geometry_vertex_bytes": 151881040,
+  "gpu_timing_readback": true,
+  "install_ms": 1490.2418,
+  "install_reused": false,
+  "invalid_pixel_count": 0,
+  "loop_wall_ms": 28157.8018,
+  "material_bind_ms": 150.7464,
+  "memory_frames": [
+    {
+      "allocated_bytes": 674679424,
+      "frame": 0,
+      "reserved_bytes": 1140850688
+    }
+  ],
+  "output": [
+    "vork-campus/renders/bridge-final.png"
+  ],
+  "path_engine": {
+    "draws_scene": true
+  },
+  "pipeline_cache_input_bytes": 3619207,
+  "pipeline_cache_rejection": null,
+  "pipeline_cache_save_pending": false,
+  "pipeline_cache_saves": [
+    {
+      "bytes": 3619207,
+      "done": true,
+      "entry": "pipeline",
+      "ms": 3.1715,
+      "step": "serialize"
+    }
+  ],
+  "pipeline_cache_status": "accepted",
+  "pipeline_cache_supported": true,
+  "pipeline_creation_ms": [
+    [
+      "HDR solid-angle reduction",
+      0.0746
+    ],
+    [
+      "display program",
+      0.6706000000000001
+    ],
+    [
+      "environment install",
+      0.1838
+    ],
+    [
+      "environment program bake",
+      0.4351
+    ],
+    [
+      "exposure report",
+      0.3355
+    ],
+    [
+      "float mips",
+      0.21350000000000002
+    ],
+    [
+      "linear material mips",
+      0.16679999999999998
+    ],
+    [
+      "mesh-source areas",
+      0.2194
+    ],
+    [
+      "moments_and_rows",
+      0.31980000000000003
+    ],
+    [
+      "native TLAS placement",
+      0.25470000000000004
+    ],
+    [
+      "normalize_rows",
+      0.1805
+    ],
+    [
+      "path camera environment",
+      0.24939999999999998
+    ],
+    [
+      "peak_summary",
+      0.191
+    ],
+    [
+      "peaks",
+      0.3483
+    ],
+    [
+      "resolve_fused",
+      0.1825
+    ],
+    [
+      "sRGB material mips",
+      0.19369999999999998
+    ],
+    [
+      "summarize",
+      0.23709999999999998
+    ],
+    [
+      "unidirectional path",
+      2.9509
+    ]
+  ],
+  "pipeline_ms": 342.3019,
+  "png_workers": 1,
+  "png_write": true,
+  "probe_field": null,
+  "program_pipeline_count": 1,
+  "ready_ms": 3531.1864,
+  "render_settings": {
+    "adaptive": true,
+    "denoise": false,
+    "frames": 1,
+    "profile": {
+      "level": 2,
+      "name": "std/path",
+      "version": 2
+    },
+    "resolution": [
+      1200,
+      800
+    ],
+    "samples": 96
+  },
+  "renderer_pixel_readback": true,
+  "resolution": [
+    1200,
+    800
+  ],
+  "retained_gpu_bytes": 96121904,
+  "samples": [
+    {
+      "collect_wall_ms": 3181.7003,
+      "cpu_finish_ms": 24957.957700000003,
+      "cpu_prepare_ms": 1.1227000000000005,
+      "cpu_submit_ms": 24964.3884,
+      "cpu_thread_ms": null,
+      "denoise_filter_ms": 0.0,
+      "denoise_pack_ms": 0.0,
+      "denoise_upload_ms": 0.0,
+      "denoise_wait_ms": 0.0,
+      "discarded_medium_radiance": 0.0,
+      "dropped_light_samples": 0,
+      "dropped_path_samples": 0,
+      "encode_pipe_wait_wall_ms": -0.0,
+      "encode_push_wall_ms": 0.0,
+      "frame": 0,
+      "gpu_elapsed_ms": 28131.595264,
+      "gpu_ms": 24606.53776,
+      "gpu_spans_ms": [
+        [
+          "images",
+          0.0
+        ],
+        [
+          "image inputs",
+          0.0
+        ],
+        [
+          "fibre",
+          0.0
+        ],
+        [
+          "depth",
+          0.0
+        ],
+        [
+          "visibility",
+          0.0
+        ],
+        [
+          "shade",
+          0.0
+        ],
+        [
+          "material classify",
+          0.0
+        ],
+        [
+          "material compose",
+          0.0
+        ],
+        [
+          "refraction",
+          0.0
+        ],
+        [
+          "forward",
+          0.0
+        ],
+        [
+          "subsurface_diffuse",
+          0.0
+        ],
+        [
+          "subsurface_compose",
+          0.0
+        ],
+        [
+          "resolve",
+          45.44745599999998
+        ],
+        [
+          "deform",
+          0.0
+        ],
+        [
+          "acceleration structures",
+          1.9128320000000016
+        ],
+        [
+          "ao",
+          0.0
+        ],
+        [
+          "gi demand",
+          0.0
+        ],
+        [
+          "gi pilots",
+          0.0
+        ],
+        [
+          "gi beauty",
+          0.0
+        ],
+        [
+          "gi reconstruction",
+          0.0
+        ],
+        [
+          "path camera",
+          329.8178560000001
+        ],
+        [
+          "path",
+          24229.301376
+        ],
+        [
+          "transparency",
+          0.0
+        ],
+        [
+          "clusters",
+          0.0
+        ],
+        [
+          "reflections",
+          0.0
+        ],
+        [
+          "controls",
+          0.0
+        ],
+        [
+          "compose",
+          0.0
+        ],
+        [
+          "post_source",
+          0.0
+        ],
+        [
+          "compositor",
+          0.0
+        ],
+        [
+          "probes",
+          0.0
+        ],
+        [
+          "exposure",
+          0.05824
+        ],
+        [
+          "reconstruction",
+          0.0
+        ]
+      ],
+      "invalid_pixel_count": 0,
+      "invalid_pixels": {},
+      "nonfinite": {
+        "resolve": 0,
+        "shade": 0
+      },
+      "output_release_wall_ms": 0.00039999999999999996,
+      "path_kernel": "scene kernel",
+      "sample_count": 96,
+      "terminated_medium_paths": 0,
+      "time": 0.0,
+      "timing_source": "gpu_timestamp",
+      "variants_pending": false
+    }
+  ],
+  "scene_parse_ms": 126.76509999999999,
+  "shader_creation": [
+    {
+      "driver_ms": 2.4989,
+      "kind": "shader module",
+      "label": "per-pixel display program",
+      "slang_ms": 0.0
+    },
+    {
+      "driver_ms": 0.6706000000000001,
+      "kind": "pipeline",
+      "label": "display program",
+      "slang_ms": 0.0
+    },
+    {
+      "driver_ms": 1.2438,
+      "kind": "shader module",
+      "label": "environment program",
+      "slang_ms": 0.0
+    },
+    {
+      "driver_ms": 0.4351,
+      "kind": "pipeline",
+      "label": "environment program bake",
+      "slang_ms": 0.0
+    },
+    {
+      "driver_ms": 0.031900000000000005,
+      "kind": "shader module",
+      "label": "environment_reduce_reduce_environment",
+      "slang_ms": 0.0
+    },
+    {
+      "driver_ms": 0.0746,
+      "kind": "pipeline",
+      "label": "HDR solid-angle reduction",
+      "slang_ms": 0.0
+    },
+    {
+      "driver_ms": 1.2136,
+      "kind": "shader module",
+      "label": "GPU environment evaluated state",
+      "slang_ms": 0.0
+    },
+    {
+      "driver_ms": 0.3483,
+      "kind": "pipeline",
+      "label": "peaks",
+      "slang_ms": 0.0
+    },
+    {
+      "driver_ms": 0.191,
+      "kind": "pipeline",
+      "label": "peak_summary",
+      "slang_ms": 0.0
+    },
+    {
+      "driver_ms": 0.31980000000000003,
+      "kind": "pipeline",
+      "label": "moments_and_rows",
+      "slang_ms": 0.0
+    },
+    {
+      "driver_ms": 0.23709999999999998,
+      "kind": "pipeline",
+      "label": "summarize",
+      "slang_ms": 0.0
+    },
+    {
+      "driver_ms": 0.1805,
+      "kind": "pipeline",
+      "label": "normalize_rows",
+      "slang_ms": 0.0
+    },
+    {
+      "driver_ms": 0.0497,
+      "kind": "shader module",
+      "label": "environment_filter_main",
+      "slang_ms": 0.0
+    },
+    {
+      "driver_ms": 0.1838,
+      "kind": "pipeline",
+      "label": "environment install",
+      "slang_ms": 0.0
+    },
+    {
+      "driver_ms": 0.0318,
+      "kind": "shader module",
+      "label": "mip_vs",
+      "slang_ms": 0.0
+    },
+    {
+      "driver_ms": 0.0122,
+      "kind": "shader module",
+      "label": "mip_fs",
+      "slang_ms": 0.0
+    },
+    {
+      "driver_ms": 0.0641,
+      "kind": "shader module",
+      "label": "mip_vs",
+      "slang_ms": 0.0
+    },
+    {
+      "driver_ms": 0.0126,
+      "kind": "shader module",
+      "label": "mip_fs",
+      "slang_ms": 0.0
+    },
+    {
+      "driver_ms": 0.023,
+      "kind": "shader module",
+      "label": "mip_vs",
+      "slang_ms": 0.0
+    },
+    {
+      "driver_ms": 0.011,
+      "kind": "shader module",
+      "label": "mip_fs",
+      "slang_ms": 0.0
+    },
+    {
+      "driver_ms": 0.21350000000000002,
+      "kind": "pipeline",
+      "label": "float mips",
+      "slang_ms": 0.0
+    },
+    {
+      "driver_ms": 0.19369999999999998,
+      "kind": "pipeline",
+      "label": "sRGB material mips",
+      "slang_ms": 0.0
+    },
+    {
+      "driver_ms": 0.16679999999999998,
+      "kind": "pipeline",
+      "label": "linear material mips",
+      "slang_ms": 0.0
+    },
+    {
+      "driver_ms": 0.0579,
+      "kind": "shader module",
+      "label": "depth_main_vs",
+      "slang_ms": 0.0
+    },
+    {
+      "driver_ms": 0.019899999999999998,
+      "kind": "shader module",
+      "label": "depth_opaque_depth_vs",
+      "slang_ms": 0.0
+    },
+    {
+      "driver_ms": 0.0984,
+      "kind": "shader module",
+      "label": "depth_opaque_single_depth_vs",
+      "slang_ms": 0.0
+    },
+    {
+      "driver_ms": 0.0124,
+      "kind": "shader module",
+      "label": "depth_opaque_single_depth_fs",
+      "slang_ms": 0.0
+    },
+    {
+      "driver_ms": 0.0329,
+      "kind": "shader module",
+      "label": "depth_depth_fs",
+      "slang_ms": 0.0
+    },
+    {
+      "driver_ms": 0.041,
+      "kind": "shader module",
+      "label": "depth_hashed_depth_fs",
+      "slang_ms": 0.0
+    },
+    {
+      "driver_ms": 0.0275,
+      "kind": "shader module",
+      "label": "decoupled_visibility_vs",
+      "slang_ms": 0.0
+    },
+    {
+      "driver_ms": 0.0876,
+      "kind": "shader module",
+      "label": "decoupled_visibility_fs",
+      "slang_ms": 0.0
+    },
+    {
+      "driver_ms": 0.06760000000000001,
+      "kind": "shader module",
+      "label": "decoupled_visibility_single_fs",
+      "slang_ms": 0.0
+    },
+    {
+      "driver_ms": 0.0353,
+      "kind": "shader module",
+      "label": "decoupled_visibility_masked_vs",
+      "slang_ms": 0.0
+    },
+    {
+      "driver_ms": 0.0847,
+      "kind": "shader module",
+      "label": "decoupled_visibility_masked_fs",
+      "slang_ms": 0.0
+    },
+    {
+      "driver_ms": 0.0711,
+      "kind": "shader module",
+      "label": "decoupled_visibility_transparent_triangles_fs",
+      "slang_ms": 0.0
+    },
+    {
+      "driver_ms": 0.0298,
+      "kind": "shader module",
+      "label": "depth_shadow_vs",
+      "slang_ms": 0.0
+    },
+    {
+      "driver_ms": 0.0421,
+      "kind": "shader module",
+      "label": "resolve_resolve_fused",
+      "slang_ms": 0.0
+    },
+    {
+      "driver_ms": 0.1825,
+      "kind": "pipeline",
+      "label": "resolve_fused",
+      "slang_ms": 0.0
+    },
+    {
+      "driver_ms": 0.39130000000000004,
+      "kind": "shader module",
+      "label": "path_programs_main",
+      "slang_ms": 0.0
+    },
+    {
+      "driver_ms": 2.9509,
+      "kind": "pipeline",
+      "label": "unidirectional path",
+      "slang_ms": 0.0
+    },
+    {
+      "driver_ms": 0.0761,
+      "kind": "shader module",
+      "label": "path_environment_main",
+      "slang_ms": 0.0
+    },
+    {
+      "driver_ms": 0.24939999999999998,
+      "kind": "pipeline",
+      "label": "path camera environment",
+      "slang_ms": 0.0
+    },
+    {
+      "driver_ms": 0.0481,
+      "kind": "shader module",
+      "label": "emitter_weights_areas",
+      "slang_ms": 0.0
+    },
+    {
+      "driver_ms": 0.1476,
+      "kind": "pipeline",
+      "label": "mesh-source areas",
+      "slang_ms": 0.0
+    },
+    {
+      "driver_ms": 0.0265,
+      "kind": "shader module",
+      "label": "emitter_weights_reduce",
+      "slang_ms": 0.0
+    },
+    {
+      "driver_ms": 0.0718,
+      "kind": "pipeline",
+      "label": "mesh-source areas",
+      "slang_ms": 0.0
+    },
+    {
+      "driver_ms": 0.4679,
+      "kind": "shader module",
+      "label": "native TLAS placement",
+      "slang_ms": 0.0
+    },
+    {
+      "driver_ms": 0.25470000000000004,
+      "kind": "pipeline",
+      "label": "native TLAS placement",
+      "slang_ms": 0.0
+    },
+    {
+      "driver_ms": 0.0798,
+      "kind": "shader module",
+      "label": "display_stats_reduce",
+      "slang_ms": 0.0
+    },
+    {
+      "driver_ms": 0.2046,
+      "kind": "pipeline",
+      "label": "exposure report",
+      "slang_ms": 0.0
+    },
+    {
+      "driver_ms": 0.0984,
+      "kind": "shader module",
+      "label": "display_stats_packed_reduce",
+      "slang_ms": 0.0
+    },
+    {
+      "driver_ms": 0.13090000000000002,
+      "kind": "pipeline",
+      "label": "exposure report",
+      "slang_ms": 0.0
+    }
+  ],
+  "stages": {
+    "denoise": {
+      "busy_ms": 0.0,
+      "wait_ms": 0.0
+    },
+    "driver_pipeline": {
+      "busy_ms": 14.4961,
+      "count": 52,
+      "wall_ms": 14.1418
+    },
+    "encode": {
+      "busy_ms": 8.4786,
+      "count": 3,
+      "wall_ms": 8.4786
+    },
+    "first_frame_ms": 28147.8804,
+    "frames_ms": 28157.8018,
+    "gpu_ms": 24606.53776,
+    "gpu_pass_ms": {
+      "acceleration structures": 1.9128320000000016,
+      "exposure": 0.05824,
+      "path": 24229.301376,
+      "path camera": 329.8178560000001,
+      "resolve": 45.44745599999998
+    },
+    "pipeline_cache_publish": {
+      "busy_ms": 0.0,
+      "count": 0,
+      "wall_ms": 0.0
+    },
+    "pipeline_cache_serialize": {
+      "busy_ms": 3.1715,
+      "count": 1,
+      "wall_ms": 3.1715
+    },
+    "setup_ms": 3531.1864,
+    "slang_code_generation": {
+      "busy_ms": 0.0,
+      "count": 0,
+      "wall_ms": 0.0
+    },
+    "slang_front_end": {
+      "busy_ms": 0.0,
+      "count": 0,
+      "wall_ms": 0.0
+    },
+    "truncated": false,
+    "version": 1,
+    "wall_ms": 31688.988899999997
+  },
+  "still_time": 0.0,
+  "texture_cache_hits": 4770,
+  "texture_upload_ms": 117.37580000000882,
+  "transient_bytes": [
+    96121500,
+    96121500
+  ],
+  "version": 4,
+  "video_write": false,
+  "wall_ms": 31688.988899999997
+}

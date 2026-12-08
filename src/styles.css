@@ -1,0 +1,81 @@
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    overflow: hidden;
+    background: #cfe1ee;
+    font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+  }
+  #app { position: fixed; inset: 0; }
+  #app canvas { display: block; }
+  #title {
+    position: fixed;
+    left: 18px;
+    top: 16px;
+    color: #fff;
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-shadow: 0 2px 8px rgba(8, 40, 60, .55);
+    pointer-events: none;
+    user-select: none;
+  }
+  #hint {
+    position: fixed;
+    left: 18px;
+    bottom: 16px;
+    color: #f6fbff;
+    font-size: 12.5px;
+    line-height: 1.75;
+    letter-spacing: .5px;
+    text-shadow: 0 1px 5px rgba(8, 40, 60, .6);
+    background: rgba(12, 42, 60, .28);
+    border: 1px solid rgba(255, 255, 255, .16);
+    border-radius: 10px;
+    padding: 9px 14px;
+    pointer-events: none;
+    user-select: none;
+    backdrop-filter: blur(4px);
+  }
+  #hint b { font-weight: 600; color: #fff; }
+  #views {
+    position: fixed;
+    right: 16px;
+    top: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    max-width: calc(100vw - 360px);
+    gap: 8px;
+    z-index: 2;
+  }
+  #views button {
+    appearance: none;
+    border: 1px solid rgba(255, 255, 255, .26);
+    background: rgba(12, 42, 60, .32);
+    color: #f2f9ff;
+    font-size: 12.5px;
+    letter-spacing: .5px;
+    padding: 7px 13px;
+    border-radius: 999px;
+    cursor: pointer;
+    backdrop-filter: blur(4px);
+    font-family: inherit;
+    transition: background .2s;
+  }
+  #views button:hover { background: rgba(20, 70, 95, .55); }
+  @media (max-width: 760px) { #views { top: 52px; max-width: calc(100vw - 32px); } }
+
+  #walkButton { position:fixed; right:18px; bottom:18px; z-index:5; padding:12px 20px;
+    border:1px solid rgba(255,255,255,.6); border-radius:12px; background:#174c61; color:white;
+    font:600 14px "Microsoft YaHei",sans-serif; cursor:pointer; box-shadow:0 3px 18px #102e4566; }
+  #walkButton:hover { background:#226b7f; }
+  #crosshair { display:none; position:fixed; top:50%; left:50%; width:6px; height:6px;
+    border:1px solid white; border-radius:50%; transform:translate(-50%,-50%); box-shadow:0 0 3px #102030;
+    pointer-events:none; z-index:4; }
+  #walkStatus { display:none; position:fixed; bottom:22px; left:18px; max-width:calc(100vw - 280px);
+    padding:10px 14px; border-radius:10px; color:white; background:#123746cc; font-size:13px;
+    line-height:1.6; pointer-events:none; z-index:4; }
+  body.walking #views, body.walking #hint { display:none; }
+  body.walking #crosshair, body.walking #walkStatus { display:block; }
+  @media (max-width:760px) { #walkStatus { bottom:76px; max-width:calc(100vw - 64px); } }

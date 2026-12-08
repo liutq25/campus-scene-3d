@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>校园运动场 · 三维场景还原</title>
+<link rel="stylesheet" href="dist/styles.css">
+<style>
+#campusLoading{position:fixed;inset:0;z-index:100;background:#dce8eb;display:grid;place-items:center;color:#29433b;font:16px/1.8 "Microsoft YaHei",sans-serif;text-align:center}
+#campusLoading[hidden]{display:none}#campusLoading p{font-size:14px;color:#536c63;margin:8px 20px}#campusLoading strong{font-size:23px;font-weight:600}
+.campusLoadingTrack{height:4px;width:220px;margin:22px auto 0;background:#becfc7;overflow:hidden;border-radius:4px}.campusLoadingTrack span{display:block;width:45%;height:100%;background:#4c7a61;animation:campusLoadingSweep 1.5s ease-in-out infinite}@keyframes campusLoadingSweep{from{transform:translateX(-110%)}to{transform:translateX(330%)}}
+@media(prefers-reduced-motion:reduce){.campusLoadingTrack span{animation:none;width:100%}}
+</style>
+</head>
+<body>
+<div id="campusLoading" role="status" aria-live="polite"><div><strong>正在准备校园</strong><p id="campusLoadingText">正在载入建筑、树木和光影，首次打开请稍候。</p><div class="campusLoadingTrack" aria-hidden="true"><span></span></div></div></div>
+<div id="app"></div>
+<button id="walkButton">进入第一人称</button>
+<div id="crosshair" aria-hidden="true"></div>
+<div id="walkStatus" role="status" aria-live="polite"></div>
+<div id="title">校园运动场 · 三维场景还原</div>
+<div id="views">
+  <button id="appearanceToggle">对比原版画质</button>
+  <button onclick="window.open('photo-review/index.html','_blank')">全部实拍逐张对照</button>
+  <button id="viewA">照片①视角</button>
+  <button id="viewB">照片②视角</button>
+  <button id="viewC">南侧教学楼</button>
+  <button id="viewD">高一楼</button>
+  <button id="viewJuniorPlatform">高一前平台（卫星俯视）</button>
+  <button id="viewJuniorPlatformFront">操场看高一前平台</button>
+  <button id="viewJuniorPhoto">高一楼与楼下场地</button>
+  <button id="viewE">风雨操场</button>
+  <button id="viewS">小礼台</button>
+  <button id="viewN">西北角</button>
+  <button id="viewDetail">礼台高空对照</button>
+  <button id="viewHills">楼体山体航拍</button>
+  <button id="viewNorth">北边高空</button>
+  <button id="viewNE">东北航拍对照</button>
+  <button id="viewLink">连廊连接近景</button>
+  <button id="viewInterior">风雨操场单层</button>
+  <button id="viewForecourt">高三前庭对照</button>
+  <button id="viewEntrySteps">14级弧形台阶</button>
+  <button id="viewEntryPhoto">高三楼正门对照</button>
+  <button id="viewSeniorColonnade">高三上阶左转柱廊</button>
+  <button id="viewSeniorHall">高三内廊面向操场</button>
+  <button id="viewInfirmary">医务室门前</button>
+  <button id="viewInfirmaryGarden">医务室右侧花圃</button>
+  <button id="viewSeniorBridge">高三中轴连廊与楼梯</button>
+  <button id="viewSecondRowHall">高三二排一楼柱廊</button>
+  <button onclick="window.open('senior-review/index.html','_blank')">高三首层三图对照</button>
+  <button id="viewMuseum">校史馆与门前花园</button>
+  <button id="viewScreen">大屏幕与孔子像（西向）</button>
+  <button id="viewScreenPlan">屏幕方位俯视</button>
+  <button id="viewSeniorRows">高三楼前后排</button>
+  <button id="viewGinkgo">高三银杏内院</button>
+  <button id="viewGallery">内院走廊对照</button>
+  <button id="viewEastEnd">内院东端连接</button>
+  <button id="viewLake">高二内湖</button>
+  <button id="viewEastPhoto">操场看高二楼（外景对照）</button>
+  <button id="viewEastOpen">高二东端短桥与圆弧楼梯</button>
+  <button id="viewEastPlan">高二卫星轮廓俯视</button>
+  <button id="viewEastTerrace">高二湖边二楼外挑平台</button>
+  <button id="viewEastOffice">高二天桥北端办公室</button>
+  <button id="viewEastUnderBridge">高二桥下一楼</button>
+  <button id="viewEastEntryBridge">高二入口天桥与蓝棚</button>
+  <button id="viewEastTerraceDoor">高二天台入口门</button>
+  <button id="viewEastInner">高二内湖向东（四图对照）</button>
+  <button id="viewSouthAerial">高二高三新航拍对照</button>
+  <button id="viewSouthGarden">南侧楼前航拍</button>
+  <button id="viewStageSE">礼台向东南仰视</button>
+</div>
+<div id="hint"><b>左键拖拽</b> 旋转 &nbsp;·&nbsp; <b>滚轮</b> 缩放 &nbsp;·&nbsp; <b>右键拖拽</b> 平移</div>
+<script src="vendor/three-r147.min.js" defer></script>
+<script id="campusSource" src="dist/campus.js" type="application/x-campus-source"></script>
+<script>
+(function(){
+  window.campusStartupStage=function(text){document.getElementById('campusLoadingText').textContent=text;};
+  window.campusStartupDone=function(){
+    document.getElementById('campusLoading').hidden=true;
+  };
+  function fail(){document.getElementById('campusLoadingText').textContent='加载未完成，请刷新页面；如仍无法打开，请双击项目文件夹中的“启动校园.cmd”。';}
+  window.addEventListener('error',fail);
+  function loadScene(){
+    if(typeof THREE==='undefined'){fail();return;}
+    const script=document.createElement('script');script.src=document.getElementById('campusSource').getAttribute('src');script.onerror=fail;document.body.appendChild(script);
+  }
+  function prepare(){requestAnimationFrame(function(){setTimeout(loadScene,0);});}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',prepare,{once:true});else prepare();
+})();
+</script>
+</body>
+</html>

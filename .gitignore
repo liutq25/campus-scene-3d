@@ -1,0 +1,19 @@
+# Local full-directory backups, zip archives, and share bundles
+backups/
+场景建模.zip
+.trae-html-share-packages/
+
+# Exported >50-170 MB GLB binaries (regenerated via `node tools/export-vork.cjs`)
+*.glb
+
+# Scene-review temporary snapshots, JSON dumps, and logs (preserve *.cjs test suite)
+.scene-review/*
+!.scene-review/*.cjs
+
+# Vork raw render metadata dumps
+vork-campus/renders/*.meta.json
+
+# Runtime / OS / editor temporary files
+node_modules/
+.DS_Store
+Thumbs.db

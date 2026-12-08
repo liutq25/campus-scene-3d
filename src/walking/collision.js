@@ -1,0 +1,160 @@
+/* ---------- 静态碰撞世界：网格三角形 + XZ 空间索引 ---------- */
+function createWalkingWorld() {
+  scene.updateMatrixWorld(true);
+  const cellSize=6,cells=new Map(),triangles=[];
+  const v=new THREE.Vector3(),im=new THREE.Matrix4(),bounds=new THREE.Box3();
+  const unitBox=new THREE.BoxGeometry(1,1,1);
+  function addTriangle(a,b,c,name) {
+    const n=new THREE.Vector3().subVectors(b,a).cross(new THREE.Vector3().subVectors(c,a));
+    if(n.lengthSq()<1e-14)return;n.normalize();
+    const t={a,b,c,n,name,minX:Math.min(a.x,b.x,c.x),maxX:Math.max(a.x,b.x,c.x),
+      minZ:Math.min(a.z,b.z,c.z),maxZ:Math.max(a.z,b.z,c.z),minY:Math.min(a.y,b.y,c.y),maxY:Math.max(a.y,b.y,c.y)};
+    const id=triangles.length;triangles.push(t);
+    for(let x=Math.floor(t.minX/cellSize);x<=Math.floor(t.maxX/cellSize);x++)
+      for(let z=Math.floor(t.minZ/cellSize);z<=Math.floor(t.maxZ/cellSize);z++){
+        const key=x+','+z;let bucket=cells.get(key);if(!bucket)cells.set(key,bucket=[]);bucket.push(id);
+      }
+  }
+  function addGeometry(geometry,matrix,name) {
+    const p=geometry.attributes.position;if(!p)return;
+    const points=Array.from({length:p.count},(_,i)=>new THREE.Vector3().fromBufferAttribute(p,i).applyMatrix4(matrix));
+    const ix=geometry.index;const length=ix?ix.count:p.count;
+    for(let i=0;i<length;i+=3){const a=points[ix?ix.getX(i):i],b=points[ix?ix.getX(i+1):i+1],c=points[ix?ix.getX(i+2):i+2];addTriangle(a,b,c,name);}
+  }
+  function proxy(box,name){const size=box.getSize(new THREE.Vector3()),center=box.getCenter(new THREE.Vector3());
+    addGeometry(unitBox,new THREE.Matrix4().compose(center,new THREE.Quaternion(),size),name);}
+  function worldBounds(object){const box=new THREE.Box3();object.traverse(o=>{if(!o.isMesh)return;o.geometry.computeBoundingBox();
+    for(let k=0;k<(o.isInstancedMesh?o.count:1);k++) {const m=o.matrixWorld.clone();if(o.isInstancedMesh){o.getMatrixAt(k,im);m.multiply(im);}box.union(o.geometry.boundingBox.clone().applyMatrix4(m));}});return box;}
+  const statue=scene.getObjectByName('高三楼前孔子石像');
+  if(statue)proxy(worldBounds(statue),'孔子石像实体');
+  scene.traverse(o=>{
+    if(!o.isMesh||!o.visible||!o.geometry||o.userData.renderBatch||o.material.isShaderMaterial)return;
+    for(let p=o.parent;p;p=p.parent)if(p===statue||!p.visible)return;
+    if(o===statue||/扇形叶片/.test(o.name))return;
+    const geometry=o.userData.foliageCollisionGeometry||o.geometry;geometry.computeBoundingBox();
+    for(let k=0;k<(o.isInstancedMesh?o.count:1);k++) {
+      const matrix=o.matrixWorld.clone();if(o.isInstancedMesh){o.getMatrixAt(k,im);matrix.multiply(im);}
+      bounds.copy(geometry.boundingBox).applyMatrix4(matrix);
+      // The infinite-looking ground is analytic. All raised floors and transparent fences remain solid.
+      if(bounds.max.x-bounds.min.x>900&&bounds.max.z-bounds.min.z>900&&bounds.max.y-bounds.min.y<0.01)continue;
+      const name=o.userData.parts?o.userData.parts[k].name:o.name;
+      if(/投影|阴影|人群|学生|行人|内湖水面|内湖池底/.test(name))continue;
+      if(/SphereGeometry|IcosahedronGeometry/.test(geometry.type)){
+        // Rotating a local AABB produces oversized invisible corners around round tree crowns.
+        // Transform its enclosing sphere as an ellipsoid to get a tighter conservative world box.
+        if(!geometry.boundingSphere)geometry.computeBoundingSphere();
+        const sphere=geometry.boundingSphere,center=sphere.center.clone().applyMatrix4(matrix),e=matrix.elements;
+        const extent=new THREE.Vector3(Math.hypot(e[0],e[4],e[8]),Math.hypot(e[1],e[5],e[9]),Math.hypot(e[2],e[6],e[10])).multiplyScalar(sphere.radius);
+        bounds.set(center.clone().sub(extent),center.clone().add(extent));proxy(bounds,name||'树冠与景物实体');
+      }
+      else addGeometry(geometry,matrix,name);
+    }
+    if(o.userData.lake) {
+      const lake=o.userData.lake,outline=lake.outline;
+      const segments=lake.guardSegments||outline.flatMap((a,i)=>lakeRailSegments(a,outline[(i+1)%outline.length],lake.railOpenings||[]));
+        for(const [a,b] of segments){
+        const points=[[a[0],lake.shoreY-0.2,a[1]],[b[0],lake.shoreY-0.2,b[1]],
+          [b[0],lake.shoreY+1.12,b[1]],[a[0],lake.shoreY+1.12,a[1]]].map(p=>new THREE.Vector3(...p).applyMatrix4(o.parent.matrixWorld));
+        addTriangle(points[0],points[1],points[2],'内湖护栏');addTriangle(points[0],points[2],points[3],'内湖护栏');
+        }
+    }
+  });
+  // Architectural THREE.Line rails also need a physical barrier; court markings do not.
+  scene.traverse(o=>{
+    if(!o.isLine||!o.geometry||!/栏|扶手/.test(o.name))return;
+    const p=o.geometry.attributes.position;
+    for(let i=0;i+1<p.count;i+=o.isLineSegments?2:1){
+      const a=new THREE.Vector3().fromBufferAttribute(p,i).applyMatrix4(o.matrixWorld),b=new THREE.Vector3().fromBufferAttribute(p,i+1).applyMatrix4(o.matrixWorld);
+      const d=b.clone().sub(a),length=d.length();if(length<0.001)continue;
+      const matrix=new THREE.Matrix4().compose(a.clone().add(b).multiplyScalar(0.5),new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize()),new THREE.Vector3(0.09,length,0.09));
+      addGeometry(unitBox,matrix,o.name);
+    }
+  });
+  unitBox.dispose();
+  const stamps=new Uint32Array(triangles.length);let stamp=0;
+  function query(x,z,r,minY,maxY) {
+    const found=[];stamp=(stamp+1)>>>0;if(!stamp){stamps.fill(0);stamp=1;}
+    for(let cx=Math.floor((x-r)/cellSize);cx<=Math.floor((x+r)/cellSize);cx++)
+      for(let cz=Math.floor((z-r)/cellSize);cz<=Math.floor((z+r)/cellSize);cz++){
+        const bucket=cells.get(cx+','+cz);if(!bucket)continue;
+        for(const id of bucket){if(stamps[id]===stamp)continue;stamps[id]=stamp;const t=triangles[id];
+          if(t.maxY<minY||t.minY>maxY||t.maxX<x-r||t.minX>x+r||t.maxZ<z-r||t.minZ>z+r)continue;found.push(t);}
+      }
+    return found;
+  }
+  function support(x,z,maxY,minY=-100) {
+    let y=minY<=-0.06&&maxY>=-0.06?-0.06:-Infinity;
+    for(const t of query(x,z,0.001,minY,maxY)) {
+      if(t.n.y<0.67)continue;
+      const ax=t.a.x,az=t.a.z,bx=t.b.x,bz=t.b.z,cx=t.c.x,cz=t.c.z;
+      const det=(bz-cz)*(ax-cx)+(cx-bx)*(az-cz);if(Math.abs(det)<1e-10)continue;
+      const u=((bz-cz)*(x-cx)+(cx-bx)*(z-cz))/det,w=((cz-az)*(x-cx)+(ax-cx)*(z-cz))/det;
+      if(u<-1e-6||w<-1e-6||u+w>1.000001)continue;
+      const h=u*t.a.y+w*t.b.y+(1-u-w)*t.c.y+0.27*(1/t.n.y-1);
+      if(h<=maxY+1e-5&&h>=minY&&h>y)y=h;
+    }
+    return y;
+  }
+  const radius=0.27,height=1.74,stepHeight=0.40;
+  const triangle=new THREE.Triangle(),ray=new THREE.Ray(),up=new THREE.Vector3(0,1,0);
+  const a=new THREE.Vector3(),b=new THREE.Vector3(),q=new THREE.Vector3(),bestP=new THREE.Vector3(),bestQ=new THREE.Vector3();
+  const d1=new THREE.Vector3(),d2=new THREE.Vector3(),r=new THREE.Vector3(),cp=new THREE.Vector3(),cq=new THREE.Vector3();
+  function segmentPair(p1,p2,q1,q2){
+    d1.subVectors(p2,p1);d2.subVectors(q2,q1);r.subVectors(p1,q1);
+    const aa=d1.dot(d1),ee=d2.dot(d2),f=d2.dot(r);let s=0,t=0;
+    if(ee<1e-12)s=THREE.MathUtils.clamp(-d1.dot(r)/aa,0,1);
+    else{const c=d1.dot(r),bb=d1.dot(d2),den=aa*ee-bb*bb;
+      if(Math.abs(den)>1e-12)s=THREE.MathUtils.clamp((bb*f-c*ee)/den,0,1);
+      t=(bb*s+f)/ee;if(t<0){t=0;s=THREE.MathUtils.clamp(-c/aa,0,1);}else if(t>1){t=1;s=THREE.MathUtils.clamp((bb-c)/aa,0,1);}}
+    cp.copy(p1).addScaledVector(d1,s);cq.copy(q1).addScaledVector(d2,t);
+  }
+  function resolve(position) {
+    let ceiling=false;
+    for(let iteration=0;iteration<4;iteration++) {
+      let changed=false;
+      for(const t of query(position.x,position.z,radius+0.015,position.y-0.01,position.y+height+0.01)) {
+        if(t.maxY<=position.y+0.0001)continue;
+        a.set(position.x,position.y+radius,position.z);b.set(position.x,position.y+height-radius,position.z);
+        triangle.set(t.a,t.b,t.c);let distance=Infinity;
+        function record(p,q){const d=p.distanceToSquared(q);if(d<distance){distance=d;bestP.copy(p);bestQ.copy(q);}}
+        triangle.closestPointToPoint(a,q);record(a,q);triangle.closestPointToPoint(b,q);record(b,q);
+        for(const edge of [[t.a,t.b],[t.b,t.c],[t.c,t.a]]){segmentPair(a,b,edge[0],edge[1]);record(cp,cq);}
+        ray.set(a,up);const hit=ray.intersectTriangle(t.a,t.b,t.c,false,q);
+        if(hit&&q.y<=b.y){distance=0;bestP.copy(q);bestQ.copy(q);}
+        if(distance>=radius*radius-1e-9)continue;
+        const length=Math.sqrt(distance);v.subVectors(bestP,bestQ);
+        let depth=radius-length;
+        if(length>1e-7)v.multiplyScalar(1/length);
+        else {v.copy(t.n);const signed=t.n.dot(new THREE.Vector3(position.x,position.y+height/2,position.z).sub(t.a));if(signed<0)v.negate();
+          depth=radius+Math.max(0,-Math.min(v.dot(a.clone().sub(t.a)),v.dot(b.clone().sub(t.a))));}
+        // A vertical wall/railing edge cannot lift the player up its side.
+        if(Math.abs(t.n.y)<0.67&&v.y>0){v.y=0;if(v.lengthSq()<1e-8)continue;v.normalize();}
+        if(v.y<-.2)ceiling=true;
+        position.addScaledVector(v,depth+0.00005);changed=true;
+      }
+      if(!changed)break;
+    }
+    return ceiling;
+  }
+  function createBody(position) {return {position:position.clone(),velocityY:0,grounded:true};}
+  function move(body,dx,dz,dt) {
+    const distance=Math.hypot(dx,dz),steps=Math.max(1,Math.ceil(distance/0.055),Math.ceil(dt/0.016));
+    const sx=dx/steps,sz=dz/steps,st=dt/steps,dirX=distance?dx/distance:0,dirZ=distance?dz/distance:0;
+    for(let i=0;i<steps;i++){
+      const p=body.position,old=p.clone();p.x+=sx;p.z+=sz;
+      let floor=support(p.x,p.z,old.y+stepHeight,old.y-0.4);
+      if(body.grounded&&distance){const ahead=support(p.x+dirX*(radius+0.025),p.z+dirZ*(radius+0.025),old.y+stepHeight,old.y-0.12);
+        if(ahead>floor)floor=ahead;}
+      if(body.grounded&&floor>old.y&&floor<=old.y+stepHeight)p.y=floor;
+      if(!body.grounded){body.velocityY-=18*st;p.y+=body.velocityY*st;}
+      const hitCeiling=resolve(p);if(hitCeiling&&body.velocityY>0)body.velocityY=0;
+      const below=support(p.x,p.z,Math.max(p.y,old.y)+0.015,p.y-Math.max(0.42,Math.abs(body.velocityY*st)+0.08));
+      // Forward support keeps the capsule above a riser until its centre reaches the tread.
+      const standing=body.grounded&&floor>below&&floor<=old.y+stepHeight&&floor<=p.y+0.02?floor:below;
+      if(standing>=p.y-0.30&&standing<=p.y+0.02&&body.velocityY<=0){p.y=standing;body.grounded=true;body.velocityY=0;}
+      else body.grounded=false;
+      if(!Number.isFinite(p.y)||p.y< -10){p.copy(old);body.velocityY=0;}
+    }
+  }
+  return {createBody,move,support,resolve,radius,height,stepHeight,stats:{triangles:triangles.length,cells:cells.size}};
+}

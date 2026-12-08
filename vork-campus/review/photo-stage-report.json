@@ -1,0 +1,213 @@
+{
+  "phase": "Senior ground-floor colonnade and all-photo comparison refresh",
+  "allPhotoFilesReviewed": 34,
+  "photoConsistencyApproved": false,
+  "architectureChanged": true,
+  "botanicalEnvelopePreserved": true,
+  "checks": {
+    "allPassed": true,
+    "results": [
+      {
+        "test": "first-person",
+        "pass": true,
+        "exitCode": 0,
+        "log": "first-person.log"
+      },
+      {
+        "test": "east-entry-bridge",
+        "pass": true,
+        "exitCode": 0,
+        "log": "east-entry-bridge.log"
+      },
+      {
+        "test": "east-inner",
+        "pass": true,
+        "exitCode": 0,
+        "log": "east-inner.log"
+      },
+      {
+        "test": "east-terrace-door",
+        "pass": true,
+        "exitCode": 0,
+        "log": "east-terrace-door.log"
+      },
+      {
+        "test": "history-museum",
+        "pass": true,
+        "exitCode": 0,
+        "log": "history-museum.log"
+      },
+      {
+        "test": "junior-photo",
+        "pass": true,
+        "exitCode": 0,
+        "log": "junior-photo.log"
+      },
+      {
+        "test": "junior-platform",
+        "pass": true,
+        "exitCode": 0,
+        "log": "junior-platform.log"
+      },
+      {
+        "test": "south-aerial",
+        "pass": true,
+        "exitCode": 0,
+        "log": "south-aerial.log"
+      },
+      {
+        "test": "render-batches",
+        "pass": true,
+        "exitCode": 0,
+        "log": "render-batches.log"
+      }
+    ],
+    "sourceSha256": "a3fa96f4dabfde1702146189043dd7c3099bc64db91cebb3b41a0dfb83f5fb22"
+  },
+  "nativeRenders": {
+    "bridge": {
+      "device": "NVIDIA GeForce RTX 3050 4GB Laptop GPU",
+      "resolution": [
+        1200,
+        800
+      ],
+      "samples": 96,
+      "seconds": 31.6889889,
+      "denoise": false,
+      "warnings": [],
+      "invalidPixels": 0
+    },
+    "lake": {
+      "device": "NVIDIA GeForce RTX 3050 4GB Laptop GPU",
+      "resolution": [
+        1200,
+        800
+      ],
+      "samples": 192,
+      "seconds": 55.3006022,
+      "denoise": false,
+      "warnings": [],
+      "invalidPixels": 0
+    },
+    "field": {
+      "device": "NVIDIA GeForce RTX 3050 4GB Laptop GPU",
+      "resolution": [
+        900,
+        600
+      ],
+      "samples": 192,
+      "seconds": 23.8081058,
+      "denoise": false,
+      "warnings": [],
+      "invalidPixels": 0
+    },
+    "senior": {
+      "device": "NVIDIA GeForce RTX 3050 4GB Laptop GPU",
+      "resolution": [
+        900,
+        600
+      ],
+      "samples": 192,
+      "seconds": 34.6872096,
+      "denoise": false,
+      "warnings": [],
+      "invalidPixels": 0
+    }
+  },
+  "export": {
+    "profile": "all",
+    "source": "C:\\Users\\liutq\\Desktop\\LittleGame\\场景建模\\校园运动场场景还原.html",
+    "nodes": 19991,
+    "sharedMeshes": 7941,
+    "materials": 5270,
+    "textures": 135,
+    "triangles": 1535889,
+    "mirroredNodes": 0,
+    "skippedShaderMeshes": 1,
+    "skippedRenderBatches": 148,
+    "bounds": {
+      "min": [
+        -700,
+        -2,
+        -700
+      ],
+      "max": [
+        700,
+        96.5,
+        700
+      ]
+    },
+    "approximations": [
+      "Lambert/Phong surfaces translated to metallic-roughness PBR",
+      "Procedural browser sky replaced by a Vork Nishita sky",
+      "Browser controls and collision stay in the HTML application",
+      "WebGL line primitives converted to narrow physical prisms for ray tracing; decorative sun sprite replaced by physical sky/sun",
+      "Browser-unlit signs, cloud meshes and line paint receive diffuse physical lighting in Vork"
+    ],
+    "bakedShearNodes": 1433,
+    "lineSegmentsPreserved": 854,
+    "replacedSunSprites": 1,
+    "bytes": 179251052,
+    "sha256": "23559eb467ff17ffd16642f06c78e09114465a245d7af6b770a552e52d229ff9",
+    "cameras": [
+      {
+        "name": "bridge",
+        "eye": [
+          103.53917146776406,
+          18.3,
+          46.24306245999086
+        ],
+        "target": [
+          76.625,
+          7.4,
+          54.64
+        ],
+        "fov": 35,
+        "space": "east"
+      },
+      {
+        "name": "lake",
+        "eye": [
+          89.75,
+          6.5,
+          63.2
+        ],
+        "target": [
+          111.26266133333333,
+          10.5,
+          47.28251961519098
+        ],
+        "fov": 54,
+        "space": "east"
+      },
+      {
+        "name": "field",
+        "eye": [
+          25,
+          9,
+          -24
+        ],
+        "target": [
+          96,
+          10,
+          40
+        ],
+        "fov": 54
+      },
+      {
+        "name": "senior",
+        "eye": [
+          35,
+          35,
+          15
+        ],
+        "target": [
+          0,
+          15,
+          116
+        ],
+        "fov": 54
+      }
+    ]
+  }
+}

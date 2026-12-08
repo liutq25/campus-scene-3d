@@ -1,0 +1,197 @@
+{
+  "scope": "Material, lighting, water-reflection upgrade promoted after pilot inspection",
+  "photoConsistencyApproved": false,
+  "geometry": {
+    "backup": "C:\\Users\\liutq\\Desktop\\LittleGame\\场景建模\\backups\\2026-11-17_优化前_01",
+    "logicalMeshesCompared": 1599,
+    "positionsUnchanged": true,
+    "instanceTransformsUnchanged": true,
+    "textureCoordinatesUnchanged": true,
+    "indicesUnchanged": true,
+    "appearance": {
+      "mode": "all",
+      "materials": 473,
+      "meshes": 1577,
+      "surfaces": {
+        "paint": 241,
+        "tile": 128,
+        "metal": 24,
+        "concrete": 36,
+        "blueRoof": 9,
+        "vegetation": 32,
+        "water": 1,
+        "glass": 2
+      },
+      "geometryChanged": false,
+      "smoothedCanopies": 46
+    }
+  },
+  "browser": {
+    "errors": [],
+    "defaultOptimized": true,
+    "originalToggle": true,
+    "cameraRetained": true,
+    "realPointerLock": true,
+    "shiftWalkingMoved": {
+      "start": [
+        16,
+        0.09999999999999902,
+        20
+      ],
+      "end": [
+        16,
+        0.09999999999999903,
+        20.350699999999996
+      ]
+    },
+    "escapeReturned": true
+  },
+  "walkingScenariosPassed": 16,
+  "nativeRenders": {
+    "lake": {
+      "device": "NVIDIA GeForce RTX 3050 4GB Laptop GPU",
+      "resolution": [
+        1200,
+        800
+      ],
+      "samples": 256,
+      "seconds": 52.7357799,
+      "denoise": false,
+      "warnings": [],
+      "invalidPixels": 0
+    },
+    "bridge": {
+      "device": "NVIDIA GeForce RTX 3050 4GB Laptop GPU",
+      "resolution": [
+        1200,
+        800
+      ],
+      "samples": 512,
+      "seconds": 88.278515,
+      "denoise": false,
+      "warnings": [],
+      "invalidPixels": 0
+    },
+    "field": {
+      "device": "NVIDIA GeForce RTX 3050 4GB Laptop GPU",
+      "resolution": [
+        900,
+        600
+      ],
+      "samples": 192,
+      "seconds": 12.1586176,
+      "denoise": false,
+      "warnings": [],
+      "invalidPixels": 0
+    },
+    "senior": {
+      "device": "NVIDIA GeForce RTX 3050 4GB Laptop GPU",
+      "resolution": [
+        900,
+        600
+      ],
+      "samples": 192,
+      "seconds": 12.0584061,
+      "denoise": false,
+      "warnings": [],
+      "invalidPixels": 0
+    }
+  },
+  "export": {
+    "profile": "all",
+    "source": "C:\\Users\\liutq\\Desktop\\LittleGame\\场景建模\\校园运动场场景还原.html",
+    "nodes": 17924,
+    "sharedMeshes": 7532,
+    "materials": 5226,
+    "textures": 118,
+    "triangles": 411533,
+    "mirroredNodes": 0,
+    "skippedShaderMeshes": 1,
+    "skippedRenderBatches": 238,
+    "bounds": {
+      "min": [
+        -700,
+        -2,
+        -700
+      ],
+      "max": [
+        700,
+        252.90419755969197,
+        700
+      ]
+    },
+    "approximations": [
+      "Lambert/Phong surfaces translated to metallic-roughness PBR",
+      "Procedural browser sky replaced by a Vork Nishita sky",
+      "Browser controls and collision stay in the HTML application",
+      "WebGL line primitives converted to narrow physical prisms for ray tracing; decorative sun sprite replaced by physical sky/sun",
+      "Browser-unlit signs, cloud meshes and line paint receive diffuse physical lighting in Vork"
+    ],
+    "bakedShearNodes": 1291,
+    "emptyMeshes": 5,
+    "lineSegmentsPreserved": 854,
+    "replacedSunSprites": 1,
+    "bytes": 54693356,
+    "sha256": "66c3a47ac6241129490a845a926687e78d47ec6dd15a7f6bf38265da43c678f6",
+    "cameras": [
+      {
+        "name": "bridge",
+        "eye": [
+          103.53917146776406,
+          18.3,
+          46.24306245999086
+        ],
+        "target": [
+          76.625,
+          7.4,
+          54.64
+        ],
+        "fov": 35,
+        "space": "east"
+      },
+      {
+        "name": "lake",
+        "eye": [
+          89.75,
+          6.5,
+          63.2
+        ],
+        "target": [
+          111.26266133333333,
+          10.5,
+          47.28251961519098
+        ],
+        "fov": 54,
+        "space": "east"
+      },
+      {
+        "name": "field",
+        "eye": [
+          25,
+          9,
+          -24
+        ],
+        "target": [
+          96,
+          10,
+          40
+        ],
+        "fov": 54
+      },
+      {
+        "name": "senior",
+        "eye": [
+          35,
+          35,
+          15
+        ],
+        "target": [
+          0,
+          15,
+          116
+        ],
+        "fov": 54
+      }
+    ]
+  }
+}

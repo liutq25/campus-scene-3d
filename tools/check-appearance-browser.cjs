@@ -1,0 +1,25 @@
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),{pathToFileURL}=require('node:url');
+const {chromium}=require('C:/Users/liutq/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+(async()=>{
+ const browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true,args:['--enable-unsafe-swiftshader','--allow-file-access-from-files']});
+ const page=await browser.newPage({viewport:{width:1200,height:800}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
+ page.on('console',msg=>{if(msg.type()==='error'&&!msg.text().includes('Pointer Lock'))errors.push(msg.text());});
+ await page.goto(pathToFileURL(path.resolve('校园运动场场景还原.html')).href);await page.waitForFunction(()=>typeof campusAppearance!=='undefined');
+ assert.equal(await page.evaluate(()=>campusAppearance.mode),'all');
+ await page.locator('#viewEastInner').click();
+ const pose=await page.evaluate(()=>[...camera.position.toArray(),...view.target.toArray(),camera.fov]);
+ await page.locator('#appearanceToggle').click();await page.waitForFunction(()=>typeof campusAppearance!=='undefined'&&campusAppearance.mode==='original');
+ const original=await page.evaluate(()=>[...camera.position.toArray(),...view.target.toArray(),camera.fov]);
+ assert(pose.every((v,i)=>Math.abs(v-original[i])<.00002),'Original toggle lost camera pose');
+ await page.locator('#appearanceToggle').click();await page.waitForFunction(()=>typeof campusAppearance!=='undefined'&&campusAppearance.mode==='all');
+ const returned=await page.evaluate(()=>[...camera.position.toArray(),...view.target.toArray(),camera.fov]);assert(pose.every((v,i)=>Math.abs(v-returned[i])<.00002));
+ await page.locator('#walkButton').click();await page.waitForFunction(()=>firstPerson.active&&document.pointerLockElement);
+ const start=await page.evaluate(()=>firstPerson.getBody().position.toArray());
+ await page.keyboard.down('Shift');await page.keyboard.down('w');
+ await page.waitForFunction(start=>firstPerson.getBody().position.distanceTo(new THREE.Vector3(...start))>.3,start,{timeout:15000});
+ await page.keyboard.up('w');await page.keyboard.up('Shift');const end=await page.evaluate(()=>firstPerson.getBody().position.toArray());
+ await page.keyboard.press('Escape');await page.waitForFunction(()=>!firstPerson.active);
+ assert.equal(errors.length,0,errors.join('\n'));
+ const report={errors,defaultOptimized:true,originalToggle:true,cameraRetained:true,realPointerLock:true,shiftWalkingMoved:{start,end},escapeReturned:true};
+ fs.writeFileSync('.scene-review/vork-upgrade/browser-check.json',JSON.stringify(report,null,2));console.log(JSON.stringify(report));await browser.close();
+})().catch(e=>{console.error(e);process.exit(1)});

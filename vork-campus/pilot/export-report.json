@@ -1,0 +1,93 @@
+{
+  "profile": "pilot",
+  "source": "C:\\Users\\liutq\\Desktop\\LittleGame\\场景建模\\校园运动场场景还原.html",
+  "nodes": 17070,
+  "sharedMeshes": 7528,
+  "materials": 5228,
+  "textures": 118,
+  "triangles": 411485,
+  "mirroredNodes": 0,
+  "skippedShaderMeshes": 1,
+  "skippedRenderBatches": 243,
+  "bounds": {
+    "min": [
+      -700,
+      -2,
+      -700
+    ],
+    "max": [
+      700,
+      252.90419755969197,
+      700
+    ]
+  },
+  "approximations": [
+    "Lambert/Phong surfaces translated to metallic-roughness PBR",
+    "Procedural browser sky replaced by a Vork Nishita sky",
+    "Browser controls and collision stay in the HTML application"
+  ],
+  "bakedShearNodes": 1291,
+  "emptyMeshes": 5,
+  "bytes": 54473840,
+  "sha256": "77bc0605b407283bd9152fca536126ec26f47f873e6e52e8689039374570e600",
+  "cameras": [
+    {
+      "name": "bridge",
+      "eye": [
+        103.53917146776406,
+        18.3,
+        46.24306245999086
+      ],
+      "target": [
+        76.625,
+        7.4,
+        54.64
+      ],
+      "fov": 35,
+      "space": "east"
+    },
+    {
+      "name": "lake",
+      "eye": [
+        89.75,
+        6.5,
+        63.2
+      ],
+      "target": [
+        111.26266133333333,
+        10.5,
+        47.28251961519098
+      ],
+      "fov": 54,
+      "space": "east"
+    },
+    {
+      "name": "field",
+      "eye": [
+        25,
+        9,
+        -24
+      ],
+      "target": [
+        96,
+        10,
+        40
+      ],
+      "fov": 54
+    },
+    {
+      "name": "senior",
+      "eye": [
+        35,
+        35,
+        15
+      ],
+      "target": [
+        0,
+        15,
+        116
+      ],
+      "fov": 54
+    }
+  ]
+}

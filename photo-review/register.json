@@ -1,0 +1,776 @@
+[
+  {
+    "photo": "孔子像后方校史馆与园林.jpg",
+    "config": ".scene-review/full-photo-audit/other/museum.json",
+    "screenshot": ".scene-review\\full-photo-audit\\other\\museum-model.png",
+    "changes": [
+      "入口门廊降低0.22m；蓝灰瓦加瓦垄纹理；室内入口地面改暗",
+      "棋盘砖园路从右前弯到门口；地球雕塑移到路左并缩径",
+      "剑叶植物移到右侧并由28片扇形叶改64片三维放射叶；前庭挡门棕榈移后排"
+    ],
+    "remaining": [
+      "背景建筑与树木遮挡仍显著不同",
+      "浮雕为自绘示意线刻，非实物精细浮雕",
+      "园林整体密度/物种、馆体左右退深仍需更多机位约束"
+    ],
+    "status": "needs_revision",
+    "accepted": false,
+    "id": 1,
+    "group": "other",
+    "reference": "references/孔子像后方校史馆与园林.jpg"
+  },
+  {
+    "photo": "操场看高一平台与矮房.png",
+    "config": ".scene-review/full-photo-audit/other/junior-platform.json",
+    "screenshot": ".scene-review\\full-photo-audit\\other\\junior-platform-model.png",
+    "changes": [
+      "东北白高楼主体由23m改44m/12层窗；保留30×20m原占地",
+      "补高一东段窄红砖梯塔及高出长檐的红瓦小顶，横幅加长至46m",
+      "平台矮房窗纹按物理墙长映射，不再每折角重复8窗"
+    ],
+    "remaining": [
+      "机位已接近低位仰视，但题字墙被画面裁切，仍非完全同角度",
+      "东北白塔立面/柱廊开口、平台矮房门窗形态与树池细节仍不同",
+      "平台10个卫星控制点精确保留；地面照片无法替代卫星位置验收"
+    ],
+    "status": "needs_revision",
+    "accepted": false,
+    "id": 2,
+    "group": "other",
+    "reference": "references/操场看高一平台与矮房.png"
+  },
+  {
+    "photo": "高二高三远景航拍.jpg",
+    "config": ".scene-review/full-photo-audit/other/distant-aerial.json",
+    "screenshot": ".scene-review\\full-photo-audit\\other\\distant-aerial-model.png",
+    "changes": [
+      "高三右端连接楼连续平台压顶降低0.405m，补合原悬空缝",
+      "校史馆园林与东北高楼修正带入全景"
+    ],
+    "remaining": [
+      "高三主楼/后排楼与风雨操场远近比例、鸟瞰相机仍待标定",
+      "照片山坡连续密林与场景规则树冠仍不同",
+      "高三楼前园林过疏、建筑后侧有照片视野中没有的城市塔楼"
+    ],
+    "status": "needs_revision",
+    "accepted": false,
+    "id": 3,
+    "group": "other",
+    "reference": "references/高二高三远景航拍.jpg"
+  },
+  {
+    "photo": "1.jpg",
+    "config": ".scene-review/full-photo-audit/other/root-1.json",
+    "screenshot": ".scene-review\\full-photo-audit\\other\\root-1-model.png",
+    "changes": [
+      "高一东段窄梯塔和红瓦小顶",
+      "西北白楼窗行由上7+下3改上9+下3，共12行；几何占地保留"
+    ],
+    "remaining": [
+      "相机候选可见主建筑但固定轮廓未通过",
+      "西北白楼与高一长楼端部间距/横向比例无法同时完全对齐，需结合卫星复核",
+      "操场篮球架数量与地面分区、树木与道路构筑物仍存在差异"
+    ],
+    "status": "needs_revision",
+    "accepted": false,
+    "id": 4,
+    "group": "other",
+    "reference": "1.jpg"
+  },
+  {
+    "photo": "2.jpg",
+    "config": ".scene-review/full-photo-audit/other/root-2.json",
+    "screenshot": ".scene-review\\full-photo-audit\\other\\root-2-model.png",
+    "changes": [
+      "本轮建筑细节更新已带入操场全景"
+    ],
+    "remaining": [
+      "方向为由高一侧向南看，但镜头位置与焦距仍待细化",
+      "风雨操场大屋顶与主操场宽度/距离比例仍有差异",
+      "后方城市塔楼只是概化，非照片轮廓一致"
+    ],
+    "status": "needs_revision",
+    "accepted": false,
+    "id": 5,
+    "group": "other",
+    "reference": "2.jpg"
+  },
+  {
+    "photo": "卫星俯视图.png",
+    "config": ".scene-review/full-photo-audit/other/satellite.json",
+    "screenshot": ".scene-review\\full-photo-audit\\other\\satellite-model.png",
+    "changes": [
+      "保留已校准高一平台10个原始像素控制点及16点可走轮廓",
+      "东北白楼仅改高度，平面占地未改"
+    ],
+    "remaining": [
+      "相机为全校园正俯视候选，尚未用卫星跑道控制点完成统一尺度",
+      "高三/高二外轮廓仍待root全局核验",
+      "旧照片运动场地面分区与统一场景的年代状态不同；高空雾导致颜色偏浅"
+    ],
+    "status": "needs_revision",
+    "accepted": false,
+    "id": 6,
+    "group": "other",
+    "reference": "卫星俯视图.png"
+  },
+  {
+    "photo": "高二北端办公室与一楼近景.png",
+    "config": ".scene-review/full-photo-audit/bridge/01-west-bridge.json",
+    "screenshot": "01-west-bridge-model.png",
+    "sha256": "17e40c6884ac5b0c4fa78c2962b03d01942d400fa6bc1019b5615d20df1503ed",
+    "status": "needs_revision",
+    "changes": [
+      "二、三层小折角南端移到57.7立柱位置，浅外挑改为0.35m；护栏连续",
+      "桥柱加粗到0.40m并补缺失首层柱",
+      "办公室四格暗绿铝窗与右侧门，保留门前唯一通路",
+      "首层仅两个公告栏及其对应11.3m短栏杆；办公室下方不铺蓝棚",
+      "补西侧长桥蓝瓦披檐，保留北端钢栏段"
+    ],
+    "remaining": [
+      "已找到向西可见天桥的近似机位；柱列、办公室和湖岸转角的透视投影仍有差别",
+      "桥下亮暗不能代表固定几何已一致，需继续用柱脚和窗洞边界校准"
+    ],
+    "cameraValidatedVisible": true,
+    "cameraQuality": "approximate_visible_not_pixel_aligned",
+    "duplicates": [
+      "高二入口连接层向西近景.png"
+    ],
+    "id": 7,
+    "group": "bridge",
+    "reference": "references/高二北端办公室与一楼近景.png"
+  },
+  {
+    "photo": "高二两栋楼架空连接近景.png",
+    "config": ".scene-review/full-photo-audit/bridge/02-field-links.json",
+    "screenshot": "02-field-links-model.png",
+    "sha256": "af1e9f88a6e89a9493018de9649bac2ffc79948a7134408f4560a89ae8796e0c",
+    "status": "needs_revision",
+    "changes": [
+      "操场可见右翼西端实体端墙和每层小窗（主任务）",
+      "保留两翼间距23.68m及两层入口桥"
+    ],
+    "remaining": [
+      "原片为东端架空连接的长焦局部；当前找到了东端连接，但桥板和两翼的遮挡比例仍不一致",
+      "需与向东内院系列联动，不宜独立拉伸单张照片里的楼距"
+    ],
+    "cameraValidatedVisible": true,
+    "cameraQuality": "approximate_visible_not_pixel_aligned",
+    "id": 8,
+    "group": "bridge",
+    "reference": "references/高二两栋楼架空连接近景.png"
+  },
+  {
+    "photo": "高二两翼间距比例参考.png",
+    "config": ".scene-review/full-photo-audit/bridge/03-field-front.json",
+    "screenshot": "03-field-front-model.png",
+    "sha256": "8fcbd1b71f669bc05ab2ae9eeb77dd6de6da4a6a36b74b8c8057f3623d5dc61c",
+    "status": "needs_revision",
+    "changes": [
+      "操场可见右翼西端实体端墙和每层小窗（主任务）",
+      "保留两翼间距23.68m及两层入口桥"
+    ],
+    "remaining": [
+      "操场侧机位可见目标楼体，但南北翼端墙的相对透视高度仍与照片不同",
+      "邻接低楼、前景台阶与树木的遮挡比例仍需继续校准",
+      "本图保留23.68m实际楼距，未以扩大楼距来拟合照片"
+    ],
+    "cameraValidatedVisible": true,
+    "cameraQuality": "approximate_visible_not_pixel_aligned",
+    "duplicates": [
+      "高二操场外立面与相邻建筑.png"
+    ],
+    "id": 9,
+    "group": "bridge",
+    "reference": "references/高二两翼间距比例参考.png"
+  },
+  {
+    "photo": "高二操场外立面与相邻建筑.png",
+    "config": ".scene-review/full-photo-audit/bridge/04-field-front.json",
+    "screenshot": "04-field-front-model.png",
+    "sha256": "8fcbd1b71f669bc05ab2ae9eeb77dd6de6da4a6a36b74b8c8057f3623d5dc61c",
+    "status": "needs_revision",
+    "changes": [
+      "操场可见右翼西端实体端墙和每层小窗（主任务）",
+      "保留两翼间距23.68m及两层入口桥"
+    ],
+    "remaining": [
+      "操场侧机位可见目标楼体，但南北翼端墙的相对透视高度仍与照片不同",
+      "邻接低楼、前景台阶与树木的遮挡比例仍需继续校准",
+      "本图保留23.68m实际楼距，未以扩大楼距来拟合照片"
+    ],
+    "cameraValidatedVisible": true,
+    "cameraQuality": "approximate_visible_not_pixel_aligned",
+    "duplicates": [
+      "高二两翼间距比例参考.png"
+    ],
+    "id": 10,
+    "group": "bridge",
+    "reference": "references/高二操场外立面与相邻建筑.png"
+  },
+  {
+    "photo": "高二楼正面近景.jpg",
+    "config": ".scene-review/full-photo-audit/bridge/05-field-front-near.json",
+    "screenshot": "05-field-front-near-model.png",
+    "sha256": "9f30b03b8b066685a211081be2a92a4d9a6f8939cb2a58e0e3af2d7f2c53d7bf",
+    "status": "needs_revision",
+    "changes": [
+      "操场可见右翼西端实体端墙和每层小窗（主任务）",
+      "保留两翼间距23.68m及两层入口桥"
+    ],
+    "remaining": [
+      "操场侧机位可见目标楼体，但南北翼端墙的相对透视高度仍与照片不同",
+      "邻接低楼、前景台阶与树木的遮挡比例仍需继续校准",
+      "本图保留23.68m实际楼距，未以扩大楼距来拟合照片"
+    ],
+    "cameraValidatedVisible": true,
+    "cameraQuality": "approximate_visible_not_pixel_aligned",
+    "id": 11,
+    "group": "bridge",
+    "reference": "references/高二楼正面近景.jpg"
+  },
+  {
+    "photo": "高二楼正面全景.jpg",
+    "config": ".scene-review/full-photo-audit/bridge/06-field-front-wide.json",
+    "screenshot": "06-field-front-wide-model.png",
+    "sha256": "a3db24d4df63f0b2a0e5e8a8a59fb46fdfe71518679cfda0c6c4344017e64272",
+    "status": "needs_revision",
+    "changes": [
+      "操场可见右翼西端实体端墙和每层小窗（主任务）",
+      "保留两翼间距23.68m及两层入口桥"
+    ],
+    "remaining": [
+      "操场侧机位可见目标楼体，但南北翼端墙的相对透视高度仍与照片不同",
+      "邻接低楼、前景台阶与树木的遮挡比例仍需继续校准",
+      "本图保留23.68m实际楼距，未以扩大楼距来拟合照片"
+    ],
+    "cameraValidatedVisible": true,
+    "cameraQuality": "approximate_visible_not_pixel_aligned",
+    "id": 12,
+    "group": "bridge",
+    "reference": "references/高二楼正面全景.jpg"
+  },
+  {
+    "photo": "高二入口连接层向西近景.png",
+    "config": ".scene-review/full-photo-audit/bridge/07-west-bridge.json",
+    "screenshot": "07-west-bridge-model.png",
+    "sha256": "17e40c6884ac5b0c4fa78c2962b03d01942d400fa6bc1019b5615d20df1503ed",
+    "status": "needs_revision",
+    "changes": [
+      "二、三层小折角南端移到57.7立柱位置，浅外挑改为0.35m；护栏连续",
+      "桥柱加粗到0.40m并补缺失首层柱",
+      "办公室四格暗绿铝窗与右侧门，保留门前唯一通路",
+      "首层仅两个公告栏及其对应11.3m短栏杆；办公室下方不铺蓝棚",
+      "补西侧长桥蓝瓦披檐，保留北端钢栏段"
+    ],
+    "remaining": [
+      "已找到向西可见天桥的近似机位；柱列、办公室和湖岸转角的透视投影仍有差别",
+      "桥下亮暗不能代表固定几何已一致，需继续用柱脚和窗洞边界校准"
+    ],
+    "cameraValidatedVisible": true,
+    "cameraQuality": "approximate_visible_not_pixel_aligned",
+    "duplicates": [
+      "高二北端办公室与一楼近景.png"
+    ],
+    "id": 13,
+    "group": "bridge",
+    "reference": "references/高二入口连接层向西近景.png"
+  },
+  {
+    "photo": "高二入口天桥蓝檐与首层雨棚.jpg",
+    "config": ".scene-review/full-photo-audit/bridge/08-bridge-wide.json",
+    "screenshot": "08-bridge-wide-model.png",
+    "sha256": "0c956e6ca2c29be14247e3f93f2ac9ddee87d5fb45bd0e3313dfe9a6f34d5eef",
+    "status": "needs_revision",
+    "changes": [
+      "二、三层小折角南端移到57.7立柱位置，浅外挑改为0.35m；护栏连续",
+      "桥柱加粗到0.40m并补缺失首层柱",
+      "办公室四格暗绿铝窗与右侧门，保留门前唯一通路",
+      "首层仅两个公告栏及其对应11.3m短栏杆；办公室下方不铺蓝棚",
+      "补西侧长桥蓝瓦披檐，保留北端钢栏段"
+    ],
+    "remaining": [
+      "已找到北楼向西的全景方向；湖岸可见长度、远景相邻建筑比例仍有明显差异",
+      "连续蓝色首层雨棚按用户选择保留，需继续修正棚与上方廊板的遮挡"
+    ],
+    "cameraValidatedVisible": true,
+    "cameraQuality": "approximate_visible_not_pixel_aligned",
+    "id": 14,
+    "group": "bridge",
+    "reference": "references/高二入口天桥蓝檐与首层雨棚.jpg"
+  },
+  {
+    "photo": "高二入口天桥平台近景.jpg",
+    "config": ".scene-review/full-photo-audit/bridge/09-terrace-door.json",
+    "screenshot": "09-terrace-door-model.png",
+    "sha256": "2d24b0c974140ee891853f7b2e3e95f52bdf5e5d0b5a93496bbd3bb96dcb4c60",
+    "status": "needs_revision",
+    "changes": [
+      "天台横墙真门、外开网格玻璃门扇和短挑檐",
+      "补近侧西边长桥蓝瓦坡檐，钢栏段不铺瓦"
+    ],
+    "remaining": [
+      "已找到从南侧西边廊沿看门的方向，门窗与瓦檐均可见；门在画面中的比例和瓦檐起点仍未精确重合",
+      "右侧相邻窗洞、墙面分缝等固定细节需要继续核对；不能标记像素级通过"
+    ],
+    "cameraValidatedVisible": true,
+    "cameraQuality": "approximate_visible_not_pixel_aligned",
+    "id": 15,
+    "group": "bridge",
+    "reference": "references/高二入口天桥平台近景.jpg"
+  },
+  {
+    "photo": "高二入口天桥与屋顶远景.jpg",
+    "config": ".scene-review/full-photo-audit/bridge/10-bridge-sunset.json",
+    "screenshot": "10-bridge-sunset-model.png",
+    "sha256": "843b38dfb4e9336e83bb0400cb589e5c84a66158348cae7f8b0b5b5c3ec64ea0",
+    "status": "needs_revision",
+    "changes": [
+      "二、三层小折角南端移到57.7立柱位置，浅外挑改为0.35m；护栏连续",
+      "桥柱加粗到0.40m并补缺失首层柱",
+      "办公室四格暗绿铝窗与右侧门，保留门前唯一通路",
+      "首层仅两个公告栏及其对应11.3m短栏杆；办公室下方不铺蓝棚",
+      "补西侧长桥蓝瓦披檐，保留北端钢栏段"
+    ],
+    "remaining": [
+      "从北廊看西桥与两翼屋顶方向已对应；屋脊、远景建筑和湖岸投影仍未重合",
+      "原照片夕阳和室内亮灯不纳入固定建筑验收，但形体残差仍存在"
+    ],
+    "cameraValidatedVisible": true,
+    "cameraQuality": "approximate_visible_not_pixel_aligned",
+    "id": 16,
+    "group": "bridge",
+    "reference": "references/高二入口天桥与屋顶远景.jpg"
+  },
+  {
+    "photo": "高二天桥办公室公告栏清晰近景.png",
+    "config": ".scene-review/full-photo-audit/bridge/11-bridge-close.json",
+    "screenshot": "11-bridge-close-model.png",
+    "sha256": "1edd57f6eeed0d2bed9c5a9a1fbbd6b1983f1e57e3af190ef518c5dd8d1d34a8",
+    "status": "needs_revision",
+    "changes": [
+      "二、三层小折角南端移到57.7立柱位置，浅外挑改为0.35m；护栏连续",
+      "桥柱加粗到0.40m并补缺失首层柱",
+      "办公室四格暗绿铝窗与右侧门，保留门前唯一通路",
+      "首层仅两个公告栏及其对应11.3m短栏杆；办公室下方不铺蓝棚",
+      "补西侧长桥蓝瓦披檐，保留北端钢栏段"
+    ],
+    "remaining": [
+      "同向俯拍、4度画面转角和裁切主点已设置；两块公告栏、长瓦檐、折角、办公室均入镜",
+      "柱脚和窗洞边界仍存在数十像素级投影差异，不能宣称无显著差异",
+      "公告栏纸张的实际文字不可辨，当前只复原淡灰绿纸色、分栏和薄金属边框"
+    ],
+    "cameraValidatedVisible": true,
+    "cameraQuality": "approximate_visible_not_pixel_aligned",
+    "duplicates": [
+      "高二天桥护栏与两个公告栏对照.png"
+    ],
+    "id": 17,
+    "group": "bridge",
+    "reference": "references/高二天桥办公室公告栏清晰近景.png"
+  },
+  {
+    "photo": "高二天桥办公室与桥下一楼远景.png",
+    "config": ".scene-review/full-photo-audit/bridge/12-bridge-dusk-close.json",
+    "screenshot": "12-bridge-dusk-close-model.png",
+    "sha256": "a19b66f29e87641b59646424c26a8b1cda19ec62ed4f3a30e94ab106fd910f40",
+    "status": "needs_revision",
+    "changes": [
+      "二、三层小折角南端移到57.7立柱位置，浅外挑改为0.35m；护栏连续",
+      "桥柱加粗到0.40m并补缺失首层柱",
+      "办公室四格暗绿铝窗与右侧门，保留门前唯一通路",
+      "首层仅两个公告栏及其对应11.3m短栏杆；办公室下方不铺蓝棚",
+      "补西侧长桥蓝瓦披檐，保留北端钢栏段"
+    ],
+    "remaining": [
+      "西桥近景方向已对应；门前平台深度、下层柱脚和两翼遮挡仍需继续拟合",
+      "照片为晚间局部，仍按固定建筑轮廓验收，当前未达到通过状态"
+    ],
+    "cameraValidatedVisible": true,
+    "cameraQuality": "approximate_visible_not_pixel_aligned",
+    "id": 18,
+    "group": "bridge",
+    "reference": "references/高二天桥办公室与桥下一楼远景.png"
+  },
+  {
+    "photo": "高二天桥护栏与两个公告栏对照.png",
+    "config": ".scene-review/full-photo-audit/bridge/13-bridge-close.json",
+    "screenshot": "13-bridge-close-model.png",
+    "sha256": "1edd57f6eeed0d2bed9c5a9a1fbbd6b1983f1e57e3af190ef518c5dd8d1d34a8",
+    "status": "needs_revision",
+    "changes": [
+      "二、三层小折角南端移到57.7立柱位置，浅外挑改为0.35m；护栏连续",
+      "桥柱加粗到0.40m并补缺失首层柱",
+      "办公室四格暗绿铝窗与右侧门，保留门前唯一通路",
+      "首层仅两个公告栏及其对应11.3m短栏杆；办公室下方不铺蓝棚",
+      "补西侧长桥蓝瓦披檐，保留北端钢栏段"
+    ],
+    "remaining": [
+      "同向俯拍、4度画面转角和裁切主点已设置；两块公告栏、长瓦檐、折角、办公室均入镜",
+      "柱脚和窗洞边界仍存在数十像素级投影差异，不能宣称无显著差异",
+      "公告栏纸张的实际文字不可辨，当前只复原淡灰绿纸色、分栏和薄金属边框"
+    ],
+    "cameraValidatedVisible": true,
+    "cameraQuality": "approximate_visible_not_pixel_aligned",
+    "duplicates": [
+      "高二天桥办公室公告栏清晰近景.png"
+    ],
+    "id": 19,
+    "group": "bridge",
+    "reference": "references/高二天桥护栏与两个公告栏对照.png"
+  },
+  {
+    "photo": "高二东侧折返楼梯与蓝铁皮顶.png",
+    "id": 20,
+    "config": ".scene-review/full-photo-audit/east/photo-03.json",
+    "screenshot": ".scene-review/full-photo-audit/east/photo-03-model.png",
+    "changes": [
+      "上两层短桥改为靠湖窄板，后侧保留开敞与连续金属护栏。",
+      "首层长窗增加上亮窗、铝框和窗帘；空调增加圆风扇；外廊补板底圆灯。",
+      "南端转角教室临院面恢复窗立面。",
+      "北楼临院旧整块8列窗贴图改为按4.1m柱网的五层真实窗洞和向内开启门扇，内部增加楼板、后墙、隔墙及少量课桌，廊内板底改柔和灰调。"
+    ],
+    "remaining": [
+      "三层短桥后景仍被部分楼板底遮挡，需进一步以照片约束桥深及机位。",
+      "圆弧平台与斜梯位置/端墙宽度尚有差别。"
+    ],
+    "status": "needs_revision",
+    "overlay": ".scene-review/full-photo-audit/east/photo-03-overlay.png",
+    "dimensions": [
+      1864,
+      1550
+    ],
+    "cameraAccuracy": "近似拍摄方向；桥头可拟合少数锚点，整张仍有明显几何偏差，禁止当作同机位逐像素通过。",
+    "screenshotNote": "最终全校截图由root统一重截；当前仅photo-15已含第二轮北楼真实门窗改造。",
+    "group": "east",
+    "reference": "references/高二东侧折返楼梯与蓝铁皮顶.png"
+  },
+  {
+    "photo": "高二临湖二层外挑平台近景.png",
+    "id": 21,
+    "config": ".scene-review/full-photo-audit/east/photo-06.json",
+    "screenshot": ".scene-review/full-photo-audit/east/photo-06-model.png",
+    "changes": [
+      "上两层短桥改为靠湖窄板，后侧保留开敞与连续金属护栏。",
+      "首层长窗增加上亮窗、铝框和窗帘；空调增加圆风扇；外廊补板底圆灯。",
+      "南端转角教室临院面恢复窗立面。",
+      "北楼临院旧整块8列窗贴图改为按4.1m柱网的五层真实窗洞和向内开启门扇，内部增加楼板、后墙、隔墙及少量课桌，廊内板底改柔和灰调。"
+    ],
+    "remaining": [
+      "平台仍偏短，背后门窗的比例、端部回折与照片不符；右端柱墙遮挡需进一步改几何。"
+    ],
+    "status": "needs_revision",
+    "overlay": ".scene-review/full-photo-audit/east/photo-06-overlay.png",
+    "dimensions": [
+      1436,
+      944
+    ],
+    "cameraAccuracy": "近似拍摄方向；桥头可拟合少数锚点，整张仍有明显几何偏差，禁止当作同机位逐像素通过。",
+    "screenshotNote": "最终全校截图由root统一重截；当前仅photo-15已含第二轮北楼真实门窗改造。",
+    "group": "east",
+    "reference": "references/高二临湖二层外挑平台近景.png"
+  },
+  {
+    "photo": "高二临湖首层长窗细节.jpg",
+    "id": 22,
+    "config": ".scene-review/full-photo-audit/east/photo-07.json",
+    "screenshot": ".scene-review/full-photo-audit/east/photo-07-model.png",
+    "changes": [
+      "上两层短桥改为靠湖窄板，后侧保留开敞与连续金属护栏。",
+      "首层长窗增加上亮窗、铝框和窗帘；空调增加圆风扇；外廊补板底圆灯。",
+      "南端转角教室临院面恢复窗立面。",
+      "北楼临院旧整块8列窗贴图改为按4.1m柱网的五层真实窗洞和向内开启门扇，内部增加楼板、后墙、隔墙及少量课桌，廊内板底改柔和灰调。"
+    ],
+    "remaining": [
+      "北楼开间、柱宽及窗扇数量与照片尚有差别。",
+      "此照片没有首层连续蓝雨棚；按用户已选时期保留蓝雨棚，不将此时代差异视为结构通过。"
+    ],
+    "status": "needs_revision",
+    "overlay": ".scene-review/full-photo-audit/east/photo-07-overlay.png",
+    "dimensions": [
+      1440,
+      1080
+    ],
+    "cameraAccuracy": "近似拍摄方向；桥头可拟合少数锚点，整张仍有明显几何偏差，禁止当作同机位逐像素通过。",
+    "screenshotNote": "最终全校截图由root统一重截；当前仅photo-15已含第二轮北楼真实门窗改造。",
+    "group": "east",
+    "reference": "references/高二临湖首层长窗细节.jpg"
+  },
+  {
+    "photo": "高二湖岸立面校准.jpg",
+    "id": 23,
+    "config": ".scene-review/full-photo-audit/east/photo-26.json",
+    "screenshot": ".scene-review/full-photo-audit/east/photo-26-model.png",
+    "changes": [
+      "上两层短桥改为靠湖窄板，后侧保留开敞与连续金属护栏。",
+      "首层长窗增加上亮窗、铝框和窗帘；空调增加圆风扇；外廊补板底圆灯。",
+      "南端转角教室临院面恢复窗立面。",
+      "北楼临院旧整块8列窗贴图改为按4.1m柱网的五层真实窗洞和向内开启门扇，内部增加楼板、后墙、隔墙及少量课桌，廊内板底改柔和灰调。"
+    ],
+    "remaining": [
+      "桥头稀疏特征点可以近似重合，整幅仍有显著差异：右侧外廊回折过强，平台及首层窗房宽度不足。",
+      "沿岸人物视高机位仍需进一步校准；不是整体像素通过。"
+    ],
+    "status": "needs_revision",
+    "overlay": ".scene-review/full-photo-audit/east/photo-26-overlay.png",
+    "dimensions": [
+      1259,
+      1096
+    ],
+    "cameraAccuracy": "近似拍摄方向；桥头可拟合少数锚点，整张仍有明显几何偏差，禁止当作同机位逐像素通过。",
+    "screenshotNote": "最终全校截图由root统一重截；当前仅photo-15已含第二轮北楼真实门窗改造。",
+    "group": "east",
+    "reference": "references/高二湖岸立面校准.jpg"
+  },
+  {
+    "photo": "高二湖岸首层与高地.jpg",
+    "id": 24,
+    "config": ".scene-review/full-photo-audit/east/photo-27.json",
+    "screenshot": ".scene-review/full-photo-audit/east/photo-27-model.png",
+    "changes": [
+      "上两层短桥改为靠湖窄板，后侧保留开敞与连续金属护栏。",
+      "首层长窗增加上亮窗、铝框和窗帘；空调增加圆风扇；外廊补板底圆灯。",
+      "南端转角教室临院面恢复窗立面。",
+      "北楼临院旧整块8列窗贴图改为按4.1m柱网的五层真实窗洞和向内开启门扇，内部增加楼板、后墙、隔墙及少量课桌，廊内板底改柔和灰调。"
+    ],
+    "remaining": [
+      "桥头稀疏特征点可以近似重合，整幅仍有显著差异：右侧外廊回折过强，平台及首层窗房宽度不足。",
+      "沿岸人物视高机位仍需进一步校准；不是整体像素通过。"
+    ],
+    "status": "needs_revision",
+    "overlay": ".scene-review/full-photo-audit/east/photo-27-overlay.png",
+    "dimensions": [
+      1259,
+      1096
+    ],
+    "cameraAccuracy": "近似拍摄方向；桥头可拟合少数锚点，整张仍有明显几何偏差，禁止当作同机位逐像素通过。",
+    "screenshotNote": "最终全校截图由root统一重截；当前仅photo-15已含第二轮北楼真实门窗改造。",
+    "group": "east",
+    "reference": "references/高二湖岸首层与高地.jpg"
+  },
+  {
+    "photo": "高二收窄湖岸与二层平台.jpg",
+    "id": 25,
+    "config": ".scene-review/full-photo-audit/east/photo-21.json",
+    "screenshot": ".scene-review/full-photo-audit/east/photo-21-model.png",
+    "changes": [
+      "上两层短桥改为靠湖窄板，后侧保留开敞与连续金属护栏。",
+      "首层长窗增加上亮窗、铝框和窗帘；空调增加圆风扇；外廊补板底圆灯。",
+      "南端转角教室临院面恢复窗立面。",
+      "北楼临院旧整块8列窗贴图改为按4.1m柱网的五层真实窗洞和向内开启门扇，内部增加楼板、后墙、隔墙及少量课桌，廊内板底改柔和灰调。"
+    ],
+    "remaining": [
+      "桥头稀疏特征点可以近似重合，整幅仍有显著差异：右侧外廊回折过强，平台及首层窗房宽度不足。",
+      "沿岸人物视高机位仍需进一步校准；不是整体像素通过。"
+    ],
+    "status": "needs_revision",
+    "overlay": ".scene-review/full-photo-audit/east/photo-21-overlay.png",
+    "dimensions": [
+      1259,
+      1096
+    ],
+    "cameraAccuracy": "近似拍摄方向；桥头可拟合少数锚点，整张仍有明显几何偏差，禁止当作同机位逐像素通过。",
+    "screenshotNote": "最终全校截图由root统一重截；当前仅photo-15已含第二轮北楼真实门窗改造。",
+    "group": "east",
+    "reference": "references/高二收窄湖岸与二层平台.jpg"
+  },
+  {
+    "photo": "高二斜接短桥与圆弧楼梯.jpg",
+    "id": 26,
+    "config": ".scene-review/full-photo-audit/east/photo-22.json",
+    "screenshot": ".scene-review/full-photo-audit/east/photo-22-model.png",
+    "changes": [
+      "上两层短桥改为靠湖窄板，后侧保留开敞与连续金属护栏。",
+      "首层长窗增加上亮窗、铝框和窗帘；空调增加圆风扇；外廊补板底圆灯。",
+      "南端转角教室临院面恢复窗立面。",
+      "北楼临院旧整块8列窗贴图改为按4.1m柱网的五层真实窗洞和向内开启门扇，内部增加楼板、后墙、隔墙及少量课桌，廊内板底改柔和灰调。"
+    ],
+    "remaining": [
+      "短桥/右侧回折部位的相对宽度仍与照片不同。",
+      "近景雨棚/临湖栏杆的线条与照片尚有明显偏差。"
+    ],
+    "status": "needs_revision",
+    "overlay": ".scene-review/full-photo-audit/east/photo-22-overlay.png",
+    "dimensions": [
+      1276,
+      1855
+    ],
+    "cameraAccuracy": "近似拍摄方向；桥头可拟合少数锚点，整张仍有明显几何偏差，禁止当作同机位逐像素通过。",
+    "screenshotNote": "最终全校截图由root统一重截；当前仅photo-15已含第二轮北楼真实门窗改造。",
+    "group": "east",
+    "reference": "references/高二斜接短桥与圆弧楼梯.jpg"
+  },
+  {
+    "photo": "高二内院向东-1.jpg",
+    "id": 27,
+    "config": ".scene-review/full-photo-audit/east/photo-12.json",
+    "screenshot": ".scene-review/full-photo-audit/east/photo-12-model.png",
+    "changes": [
+      "上两层短桥改为靠湖窄板，后侧保留开敞与连续金属护栏。",
+      "首层长窗增加上亮窗、铝框和窗帘；空调增加圆风扇；外廊补板底圆灯。",
+      "南端转角教室临院面恢复窗立面。",
+      "北楼临院旧整块8列窗贴图改为按4.1m柱网的五层真实窗洞和向内开启门扇，内部增加楼板、后墙、隔墙及少量课桌，廊内板底改柔和灰调。"
+    ],
+    "remaining": [
+      "桥左白柱、无窗端墙与半层圆弧平台的宽度和相对位置仍有差别。",
+      "该照片旧横幅文字与统一场景保留的横幅不同时期。"
+    ],
+    "status": "needs_revision",
+    "overlay": ".scene-review/full-photo-audit/east/photo-12-overlay.png",
+    "dimensions": [
+      1282,
+      1933
+    ],
+    "cameraAccuracy": "近似拍摄方向；桥头可拟合少数锚点，整张仍有明显几何偏差，禁止当作同机位逐像素通过。",
+    "screenshotNote": "最终全校截图由root统一重截；当前仅photo-15已含第二轮北楼真实门窗改造。",
+    "group": "east",
+    "reference": "references/高二内院向东-1.jpg"
+  },
+  {
+    "photo": "高二内院向东-2.jpg",
+    "id": 28,
+    "config": ".scene-review/full-photo-audit/east/photo-13.json",
+    "screenshot": ".scene-review/full-photo-audit/east/photo-13-model.png",
+    "changes": [
+      "上两层短桥改为靠湖窄板，后侧保留开敞与连续金属护栏。",
+      "首层长窗增加上亮窗、铝框和窗帘；空调增加圆风扇；外廊补板底圆灯。",
+      "南端转角教室临院面恢复窗立面。",
+      "北楼临院旧整块8列窗贴图改为按4.1m柱网的五层真实窗洞和向内开启门扇，内部增加楼板、后墙、隔墙及少量课桌，廊内板底改柔和灰调。"
+    ],
+    "remaining": [
+      "短桥/右侧回折部位的相对宽度仍与照片不同。",
+      "近景雨棚/临湖栏杆的线条与照片尚有明显偏差。"
+    ],
+    "status": "needs_revision",
+    "overlay": ".scene-review/full-photo-audit/east/photo-13-overlay.png",
+    "dimensions": [
+      1276,
+      1855
+    ],
+    "cameraAccuracy": "近似拍摄方向；桥头可拟合少数锚点，整张仍有明显几何偏差，禁止当作同机位逐像素通过。",
+    "screenshotNote": "最终全校截图由root统一重截；当前仅photo-15已含第二轮北楼真实门窗改造。",
+    "group": "east",
+    "reference": "references/高二内院向东-2.jpg"
+  },
+  {
+    "photo": "高二内院向东-3.jpg",
+    "id": 29,
+    "config": ".scene-review/full-photo-audit/east/photo-14.json",
+    "screenshot": ".scene-review/full-photo-audit/east/photo-14-model.png",
+    "changes": [
+      "上两层短桥改为靠湖窄板，后侧保留开敞与连续金属护栏。",
+      "首层长窗增加上亮窗、铝框和窗帘；空调增加圆风扇；外廊补板底圆灯。",
+      "南端转角教室临院面恢复窗立面。",
+      "北楼临院旧整块8列窗贴图改为按4.1m柱网的五层真实窗洞和向内开启门扇，内部增加楼板、后墙、隔墙及少量课桌，廊内板底改柔和灰调。"
+    ],
+    "remaining": [
+      "短桥/右侧回折部位的相对宽度仍与照片不同。",
+      "近景雨棚/临湖栏杆的线条与照片尚有明显偏差。"
+    ],
+    "status": "needs_revision",
+    "overlay": ".scene-review/full-photo-audit/east/photo-14-overlay.png",
+    "dimensions": [
+      1256,
+      1824
+    ],
+    "cameraAccuracy": "近似拍摄方向；桥头可拟合少数锚点，整张仍有明显几何偏差，禁止当作同机位逐像素通过。",
+    "screenshotNote": "最终全校截图由root统一重截；当前仅photo-15已含第二轮北楼真实门窗改造。",
+    "group": "east",
+    "reference": "references/高二内院向东-3.jpg"
+  },
+  {
+    "photo": "高二内院向东-4.jpg",
+    "id": 30,
+    "config": ".scene-review/full-photo-audit/east/photo-15.json",
+    "screenshot": ".scene-review/full-photo-audit/east/photo-15-model.png",
+    "changes": [
+      "上两层短桥改为靠湖窄板，后侧保留开敞与连续金属护栏。",
+      "首层长窗增加上亮窗、铝框和窗帘；空调增加圆风扇；外廊补板底圆灯。",
+      "南端转角教室临院面恢复窗立面。",
+      "北楼临院旧整块8列窗贴图改为按4.1m柱网的五层真实窗洞和向内开启门扇，内部增加楼板、后墙、隔墙及少量课桌，廊内板底改柔和灰调。"
+    ],
+    "remaining": [
+      "桥头稀疏特征点可以近似重合，整幅仍有显著差异：右侧外廊回折过强，平台及首层窗房宽度不足。",
+      "沿岸人物视高机位仍需进一步校准；不是整体像素通过。"
+    ],
+    "status": "needs_revision",
+    "overlay": ".scene-review/full-photo-audit/east/photo-15-overlay.png",
+    "dimensions": [
+      1259,
+      1096
+    ],
+    "cameraAccuracy": "近似拍摄方向；桥头可拟合少数锚点，整张仍有明显几何偏差，禁止当作同机位逐像素通过。",
+    "screenshotNote": "最终全校截图由root统一重截；当前仅photo-15已含第二轮北楼真实门窗改造。",
+    "group": "east",
+    "reference": "references/高二内院向东-4.jpg"
+  },
+  {
+    "id": 31,
+    "photo": "高二楼实际俯视轮廓.png",
+    "group": "satellite",
+    "config": ".scene-review/full-photo-audit/satellite/satellite.json",
+    "reference": "references/高二楼实际俯视轮廓.png",
+    "status": "needs_revision",
+    "changes": [
+      "南楼西端消除多余鼓出；收窄院湖时保留教室本体进深",
+      "修正局部平面过渡折叠，保留23.68米主桥间距"
+    ],
+    "remaining": [
+      "北楼檐线、东端圆头轮廓仍有明显投影偏差，未达到基本一致"
+    ]
+  },
+  {
+    "photo": "高三正门首层柱廊全景.jpg",
+    "config": ".scene-review/full-photo-audit/senior/front.json",
+    "changes": [
+      "将首层大块封闭墙面改为连续柱廊。",
+      "保留红色圆柱门廊，增加其后方灰白结构柱与梁格。"
+    ],
+    "remaining": [
+      "机位、门牌与雨棚的投影关系仍需对照校准。",
+      "整张照片尚未通过固定建筑基本一致验收。"
+    ],
+    "status": "needs_revision",
+    "accepted": false,
+    "cameraAccuracy": "相机方向接近参考照片，未完成特征点配准；固定建筑仍需校准。",
+    "id": 32,
+    "group": "senior",
+    "reference": "references/高三正门首层柱廊全景.jpg"
+  },
+  {
+    "photo": "高三正门首层柱梁近景.jpg",
+    "config": ".scene-review/full-photo-audit/senior/close.json",
+    "changes": [
+      "补出首层柱梁网格与顶板，入口可以左右转入柱廊。",
+      "红圆柱、公告栏与首层承重方柱分别保留。"
+    ],
+    "remaining": [
+      "当前取景为相机近似，门牌、上方窗厅及雨棚的轮廓仍未逐项完成投影验收。",
+      "人物、字幕和播放界面属于照片内容，不计入固定建筑验收。"
+    ],
+    "status": "needs_revision",
+    "accepted": false,
+    "cameraAccuracy": "相机方向接近参考照片，未完成特征点配准；固定建筑仍需校准。",
+    "id": 33,
+    "group": "senior",
+    "reference": "references/高三正门首层柱梁近景.jpg"
+  },
+  {
+    "photo": "高三上阶左转首层柱廊.jpg",
+    "config": ".scene-review/full-photo-audit/senior/left.json",
+    "changes": [
+      "补出与入口平台同高的柱廊地面和连续柱列。",
+      "增加顶板梁格、条形荧光灯、吊装摄像头及尽端窗墙。"
+    ],
+    "remaining": [
+      "走廊机位、柱列透视和尽端位置仍有差异。",
+      "已补参考书法展架；展架图案经过简化，悬挂纸条未复现，临时展陈不计固定建筑验收。"
+    ],
+    "status": "needs_revision",
+    "accepted": false,
+    "cameraAccuracy": "相机方向接近参考照片，未完成特征点配准；固定建筑仍需校准。",
+    "id": 34,
+    "group": "senior",
+    "reference": "references/高三上阶左转首层柱廊.jpg"
+  }
+]

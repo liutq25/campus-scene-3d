@@ -1,0 +1,55 @@
+/* ---------- 第一人称输入与视角生命周期 ---------- */
+function createFirstPersonController() {
+  const button=document.getElementById('walkButton'),status=document.getElementById('walkStatus');
+  const keys=new Set();let world=null,body=null,active=false,locked=false,saved=null,yaw=Math.PI,pitch=0,lastTime=null;
+  const instruction='WASD 行走 · 按住 Shift 加速 · 鼠标转向 · 沿台阶按 W 上下楼 · Esc 退出';
+  function syncCamera(){camera.rotation.order='YXZ';camera.rotation.set(pitch,yaw,0);camera.position.copy(body.position);camera.position.y+=1.62;dirty=true;}
+  function clearKeys(){keys.clear();lastTime=null;}
+  function leave(restore=true) {
+    if(!active)return;active=false;locked=false;clearKeys();dragMode=0;
+    document.body.classList.remove('walking');button.textContent='进入第一人称';status.textContent='';
+    if(document.pointerLockElement===el)document.exitPointerLock();
+    camera.near=0.5;camera.fov=54;camera.updateProjectionMatrix();
+    if(restore&&saved){view.target.copy(saved.target);view.radius=saved.radius;view.theta=saved.theta;view.phi=saved.phi;applyCamera();camera.position.copy(saved.position);camera.quaternion.copy(saved.quaternion);}
+    dirty=true;
+  }
+  function lockMouse() {
+    if(!active)return;
+    try {const result=el.requestPointerLock();if(result&&result.catch)result.catch(()=>{if(active)status.textContent='鼠标锁定未成功，请点击场景重试；Esc 退出';});}
+    catch(error){status.textContent='浏览器未锁定鼠标，请点击场景重试；Esc 退出';}
+  }
+  function enter() {
+    if(active){leave();return;}
+    if(!world)world=createWalkingWorld();
+    if(!body){body=world.createBody(new THREE.Vector3(16,0.14,20));body.position.y=world.support(16,20,1);}
+    saved={target:view.target.clone(),radius:view.radius,theta:view.theta,phi:view.phi,position:camera.position.clone(),quaternion:camera.quaternion.clone()};
+    active=true;locked=false;clearKeys();endDrag();document.body.classList.add('walking');
+    button.textContent='退出第一人称（Esc）';status.textContent=instruction;
+    camera.near=0.06;camera.fov=70;camera.updateProjectionMatrix();syncCamera();lockMouse();
+  }
+  button.addEventListener('click',enter);
+  el.addEventListener('click',()=>{if(active&&!locked)lockMouse();});
+  document.addEventListener('pointerlockchange',()=>{
+    locked=document.pointerLockElement===el;clearKeys();
+    if(active&&!locked)leave();else if(active)status.textContent=instruction;
+  });
+  document.addEventListener('pointerlockerror',()=>{if(active)status.textContent='请点击场景以启用鼠标转向；Esc 退出';});
+  document.addEventListener('mousemove',e=>{if(!active||!locked)return;yaw-=e.movementX*0.0022;pitch=THREE.MathUtils.clamp(pitch-e.movementY*0.0022,-1.48,1.48);syncCamera();});
+  document.addEventListener('keydown',e=>{
+    if(!active)return;if(e.code==='Escape'){e.preventDefault();leave();return;}
+    if(['KeyW','KeyA','KeyS','KeyD','ShiftLeft','ShiftRight'].includes(e.code)){e.preventDefault();if(locked)keys.add(e.code);}
+  });
+  document.addEventListener('keyup',e=>keys.delete(e.code));
+  window.addEventListener('blur',clearKeys);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)clearKeys();});
+  function tick(time) {
+    if(!active||!locked){lastTime=null;return;}
+    const dt=lastTime===null?0:Math.min(0.05,Math.max(0,(time-lastTime)/1000));lastTime=time;if(!dt)return;
+    let forward=Number(keys.has('KeyW'))-Number(keys.has('KeyS')),right=Number(keys.has('KeyD'))-Number(keys.has('KeyA'));
+    const magnitude=Math.hypot(forward,right);if(magnitude){forward/=magnitude;right/=magnitude;}
+    const speed=keys.has('ShiftLeft')||keys.has('ShiftRight')?7.0:4.0;
+    world.move(body,(-Math.sin(yaw)*forward+Math.cos(yaw)*right)*speed*dt,(-Math.cos(yaw)*forward-Math.sin(yaw)*right)*speed*dt,dt);syncCamera();
+  }
+  return {enter,leave,tick,get active(){return active;},getWorld(){if(!world)world=createWalkingWorld();return world;},getBody(){return body;}};
+}
+firstPerson=createFirstPersonController();

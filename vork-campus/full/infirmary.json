@@ -1,0 +1,89 @@
+{
+  "version": 2,
+  "materials": {
+    "sky": {
+      "inputs": {
+        "aerosol_density": 1.5,
+        "air_density": 1,
+        "altitude": 100,
+        "ozone_density": 1,
+        "sun_elevation": 0.95,
+        "sun_rotation": -1
+      },
+      "program": "std/sky"
+    }
+  },
+  "nodes": [
+    {
+      "type": "asset",
+      "name": "Campus",
+      "file": "campus.glb"
+    },
+    {
+      "material": "sky",
+      "name": "sky",
+      "shape": "environment",
+      "type": "light"
+    },
+    {
+      "angle": 0.035,
+      "color": [
+        0.87669647,
+        1,
+        0.8845116
+      ],
+      "energy": 155.95396,
+      "name": "sky_sun",
+      "rotation": [
+        -0.6945852,
+        -0.4179638,
+        0,
+        0.5855405
+      ],
+      "shape": "sun",
+      "type": "light"
+    },
+    {
+      "type": "camera",
+      "name": "PhotoCamera",
+      "translation": [
+        30.386240179791084,
+        3.58,
+        105.87249252105683
+      ],
+      "target": [
+        41.34743655808778,
+        3.4,
+        102.31234168767695
+      ],
+      "material": {
+        "program": "std/camera",
+        "inputs": {
+          "fit": "vertical",
+          "sensor_height": 24,
+          "lens": 21.648573,
+          "clip_start": 0.1,
+          "clip_end": 3000
+        }
+      }
+    }
+  ],
+  "composition": {
+    "space": "3d",
+    "view": {
+      "program": "std/agx",
+      "inputs": {
+        "look": "medium_high_contrast",
+        "exposure": -1.25
+      }
+    }
+  },
+  "render": {
+    "camera": "PhotoCamera",
+    "resolution": [
+      1200,
+      800
+    ],
+    "duration": 1
+  }
+}

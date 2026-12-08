@@ -1,0 +1,11 @@
+{
+  "photos": 3,
+  "modes": [
+    "pair",
+    "beforeafter",
+    "overlay"
+  ],
+  "sameBeforeAfterCamera": true,
+  "sourceSha256": "a3fa96f4dabfde1702146189043dd7c3099bc64db91cebb3b41a0dfb83f5fb22",
+  "errors": []
+}

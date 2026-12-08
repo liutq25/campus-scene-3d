@@ -1,0 +1,16 @@
+{
+  "sourceSha256": "a3fa96f4dabfde1702146189043dd7c3099bc64db91cebb3b41a0dfb83f5fb22",
+  "assetSha256": "23559eb467ff17ffd16642f06c78e09114465a245d7af6b770a552e52d229ff9",
+  "imageSha256": "50c7b9a5f187e0b7cf763a394bf156a268fa4d2b9f6297f5b7e5f39821d23891",
+  "scene": "../vork-campus/full/colonnade.json",
+  "image": "../vork-campus/renders/colonnade-final.png",
+  "resolution": [
+    1200,
+    900
+  ],
+  "samples": 192,
+  "seconds": 43.7738668,
+  "warnings": [],
+  "invalidPixels": 0,
+  "photoConsistencyApproved": false
+}

@@ -1,0 +1,46 @@
+{
+  "eye": [
+    78.5,
+    5.3,
+    63.040000000000006
+  ],
+  "target": [
+    112.41,
+    8.2,
+    47.407885416666666
+  ],
+  "fov": 68,
+  "roll": 0.015,
+  "scale": 0.8421052631578947,
+  "resolution": [
+    1058,
+    1536
+  ],
+  "anchors": [],
+  "appearance": {
+    "mode": "all",
+    "materials": 444,
+    "meshes": 1965,
+    "surfaces": {
+      "paint": 246,
+      "tile": 95,
+      "metal": 20,
+      "concrete": 38,
+      "blueRoof": 9,
+      "vegetation": 26,
+      "glass": 6,
+      "water": 1,
+      "polishedStone": 3
+    },
+    "geometryChanged": false
+  },
+  "botanical": {
+    "enabled": true,
+    "crowns": 5304,
+    "spraysPerCrown": [
+      96,
+      232
+    ],
+    "collisionEnvelopesPreserved": true
+  }
+}
